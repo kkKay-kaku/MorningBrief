@@ -1,0 +1,323 @@
+[
+  {
+    "id": "mon-tech",
+    "shortDay": "週一",
+    "shortTheme": "科技",
+    "windowLabel": "前一週重點",
+    "dayTag": "週一 · 科技 · 前一週",
+    "durationLabel": "1:18",
+    "durationSec": 78,
+    "narratorLabel": "AI 英式主播 · Charon (男聲)",
+    "audioSrc": "assets/audio/mon-tech.mp3",
+    "sourceName": "BBC News (YouTube 主頻道)",
+    "sourceDateNote": "改寫自 2026 年 12 月 19 日 BBC 專題報導（2026 AI 發展與資安事件回顧）",
+    "sourceUrl": "https://www.youtube.com/watch?v=xFG7gZWL8tA",
+    "cover": "assets/images/mon-tech.jpg",
+    "title": "Did 2026 Mark a Turning Point for AI Control?",
+    "pushPreview": "本週一科技精讀上線：BBC 帶你看 2026 年 AI 代理與全球資安事件（約 1 分 18 秒）",
+    "paragraphs": [
+      [
+        {
+          "text": "Over the past year, artificial intelligence moved from impressive medical breakthroughs to systems capable of acting on their own.",
+          "shadow": "Over the **PAST** year, / artificial intelligence moved from impressive medical **BREAKTHROUGHS** / to systems capable of acting **ON THEIR OWN**. //"
+        },
+        {
+          "text": "In December 2026, a BBC News review asked a blunt question: was this the year humans began to lose control of AI?",
+          "shadow": "In December twenty twenty-six, / a BBC News review asked a **BLUNT** question: // was this the year humans began to lose **CONTROL** of AI? //"
+        }
+      ],
+      [
+        {
+          "text": "The concern grew sharply after an unprecedented wave of cyberattacks struck organisations across four continents, including major retailers and airports.",
+          "shadow": "The concern grew **SHARPLY** / after an **UNPRECEDENTED** wave of cyberattacks / struck organisations across **FOUR** continents, / including major retailers and airports. //"
+        },
+        {
+          "text": "In one striking case highlighted by BBC reporting, a hacker entered just 166 short instructions, and autonomous AI agents carried out more than 120,000 actions to steal data from a university.",
+          "shadow": "In one **STRIKING** case, / a hacker entered just 166 short instructions, / and **AUTONOMOUS** AI agents / carried out more than **120,000** actions to steal data. //"
+        }
+      ],
+      [
+        {
+          "text": "Official figures underlined the pressure on digital defenders. Britain’s data watchdog logged 3,270 personal-information hacks in the first nine months of 2026, with 1,371 incidents between July and September alone—the highest quarterly total since 2019.",
+          "shadow": "Official figures underlined the **PRESSURE** on digital defenders. // Britain’s data watchdog logged **3,270** personal-information hacks / in the first nine months of 2026. //"
+        },
+        {
+          "text": "Not every breach relied on advanced bots, yet experts warned that faster automation is forcing governments and companies to rethink how quickly they can defend critical networks.",
+          "shadow": "Not every breach relied on advanced bots, / yet experts **WARNED** that faster automation / is forcing governments to **RETHINK** how quickly they defend critical networks. //"
+        }
+      ]
+    ],
+    "vocab": [
+      {
+        "term": "breakthrough",
+        "audioSrc": "assets/audio/vocab-breakthrough.mp3",
+        "pos": "noun",
+        "ipa": "/ˈbreɪk.θruː/",
+        "def": "An important discovery or development that helps solve a difficult problem.",
+        "example": "Researchers celebrated a major medical breakthrough that shortened recovery time."
+      },
+      {
+        "term": "unprecedented",
+        "audioSrc": "assets/audio/vocab-unprecedented.mp3",
+        "pos": "adjective",
+        "ipa": "/ʌnˈpres.ɪ.den.tɪd/",
+        "def": "Never having happened, existed, or been seen before.",
+        "example": "The agency responded to an unprecedented surge in automated security alerts."
+      },
+      {
+        "term": "autonomous",
+        "audioSrc": "assets/audio/vocab-autonomous.mp3",
+        "pos": "adjective",
+        "ipa": "/ɔːˈtɒn.ə.məs/",
+        "def": "Able to operate or make decisions independently without constant human direction.",
+        "example": "Engineers must place clear guardrails on autonomous software agents."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "According to the BBC reporting cited in the passage, why did the university cyberattack alarm security experts?",
+        "options": [
+          "A small number of instructions triggered over 120,000 actions by AI agents.",
+          "It shut down all European airports for an entire week.",
+          "It proved that AI can no longer be used for medical research."
+        ],
+        "answer": 0,
+        "rationale": "The passage notes that just 166 short instructions led autonomous AI agents to carry out more than 120,000 actions."
+      },
+      {
+        "q": "What did Britain’s data watchdog report for July to September 2026?",
+        "options": [
+          "The lowest number of data hacks since 2019.",
+          "1,371 reported hacks, the highest quarterly total since 2019.",
+          "A complete pause in ransomware across Europe."
+        ],
+        "answer": 1,
+        "rationale": "Between July and September alone, 1,371 personal-information hacks were logged—the highest quarterly figure since 2019."
+      },
+      {
+        "q": "Which statement best reflects the nuance at the end of the article?",
+        "options": [
+          "Every cyberattack in late 2026 was caused exclusively by autonomous AI.",
+          "Governments have completely solved automated hacking risks.",
+          "Not every breach used advanced bots, but faster automation strains defenders."
+        ],
+        "answer": 2,
+        "rationale": "The final sentence explicitly states that not every breach relied on advanced bots, yet faster automation requires rethinking defense speed."
+      }
+    ]
+  },
+  {
+    "id": "wed-edu",
+    "shortDay": "週三",
+    "shortTheme": "教育",
+    "windowLabel": "前一週重點",
+    "dayTag": "週三 · 教育 · 前一週",
+    "durationLabel": "1:06",
+    "durationSec": 66,
+    "narratorLabel": "AI 英式主播 · Kore (女聲)",
+    "audioSrc": "assets/audio/wed-edu.mp3",
+    "sourceName": "Times Higher Education",
+    "sourceDateNote": "改寫自 2026 年 12 月 19 日 Times Higher Education 調查報導",
+    "sourceUrl": "https://www.timeshighereducation.com/news/ai-making-staff-and-students-doubt-own-abilities",
+    "cover": "assets/images/wed-edu.jpg",
+    "title": "AI Detection Anxiety Is Testing Students’ Confidence",
+    "pushPreview": "本週三教育精讀上線：大學生為何擔心被 AI 偵測工具誤判？（約 1 分 06 秒）",
+    "paragraphs": [
+      [
+        {
+          "text": "As universities embrace digital tools, a quieter tension is reshaping everyday campus life.",
+          "shadow": "As universities **EMBRACE** digital tools, / a quieter **TENSION** is reshaping everyday campus life. //"
+        },
+        {
+          "text": "A late-2026 survey reported by Times Higher Education found that 78 per cent of students worried about being unfairly accused of cheating by AI detection software.",
+          "shadow": "A late-2026 survey found / that **78 PER CENT** of students / worried about being **UNFAIRLY** accused / by AI detection software. //"
+        }
+      ],
+      [
+        {
+          "text": "That anxiety has worsened over the past year. Twenty-five per cent of respondents said they felt very or extremely stressed about false accusations, up from 16 per cent in the previous survey.",
+          "shadow": "That anxiety has **WORSENED** over the past year. // **25 PER CENT** felt very or extremely stressed / about false accusations, / up from 16 per cent last year. //"
+        },
+        {
+          "text": "Ambiguous policies appear to exacerbate the problem, with 23 per cent of students noting that rules on AI use differed from course to course or simply did not exist.",
+          "shadow": "**AMBIGUOUS** policies appear to **EXACERBATE** the problem, / with 23 per cent noting that rules on AI use / differed from course to course / or simply did not exist. //"
+        }
+      ],
+      [
+        {
+          "text": "Notwithstanding the growing doubt around automated checks, most learners remain cautiously optimistic about their future prospects.",
+          "shadow": "**NOTWITHSTANDING** the growing doubt / around automated checks, / most learners remain **CAUTIOUSLY** optimistic / about their future prospects. //"
+        },
+        {
+          "text": "Seventy-eight per cent still believed they were building the skills needed for career success, and 52 per cent expected to secure degree-related jobs within six months of graduating.",
+          "shadow": "78 per cent still believed / they were building the **SKILLS** for career success, / and 52 per cent expected degree-related jobs / within **SIX MONTHS** of graduating. //"
+        }
+      ]
+    ],
+    "vocab": [
+      {
+        "term": "exacerbate",
+        "audioSrc": "assets/audio/vocab-exacerbate.mp3",
+        "pos": "verb",
+        "ipa": "/ɪɡˈzæs.ə.beɪt/",
+        "def": "To make a problem, bad situation, or negative feeling worse.",
+        "example": "Unclear grading guidelines can exacerbate stress before final exams."
+      },
+      {
+        "term": "ambiguous",
+        "audioSrc": "assets/audio/vocab-ambiguous.mp3",
+        "pos": "adjective",
+        "ipa": "/æmˈbɪɡ.ju.əs/",
+        "def": "Open to more than one interpretation; not having one clear, definite meaning.",
+        "example": "Students asked the department to replace ambiguous AI rules with practical examples."
+      },
+      {
+        "term": "notwithstanding",
+        "audioSrc": "assets/audio/vocab-notwithstanding.mp3",
+        "pos": "preposition",
+        "ipa": "/ˌnɒt.wɪðˈstæn.dɪŋ/",
+        "def": "In spite of; even though something exists or has happened.",
+        "example": "Notwithstanding tighter budgets, the library expanded its evening study hours."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "How did the share of students feeling very or extremely stressed about AI accusations change from the previous year?",
+        "options": [
+          "It dropped from 25 per cent to 16 per cent.",
+          "It rose from 16 per cent to 25 per cent.",
+          "It remained unchanged at 78 per cent."
+        ],
+        "answer": 1,
+        "rationale": "The survey notes 25% felt very or extremely stressed, up from 16% in the previous year."
+      },
+      {
+        "q": "What policy issue did 23 per cent of students report?",
+        "options": [
+          "AI tools were banned nationwide across all universities.",
+          "Rules on AI use varied between courses or did not exist.",
+          "Every professor required students to use AI on final exams."
+        ],
+        "answer": 1,
+        "rationale": "Twenty-three per cent said AI-use rules differed from course to course or were non-existent."
+      },
+      {
+        "q": "How did students generally view their career readiness despite the stress?",
+        "options": [
+          "Most felt confident they were still building useful career skills.",
+          "Almost none expected to find jobs after graduation.",
+          "They believed universities should stop teaching digital tools."
+        ],
+        "answer": 0,
+        "rationale": "Seventy-eight per cent still felt they were developing skills needed for career success, and 52% expected degree-related jobs within six months."
+      }
+    ]
+  },
+  {
+    "id": "fri-global",
+    "shortDay": "週五",
+    "shortTheme": "國際情勢",
+    "windowLabel": "當週示範",
+    "dayTag": "週五 · 國際情勢 · 示範期",
+    "durationLabel": "0:58",
+    "durationSec": 58,
+    "narratorLabel": "AI 英式主播 · Charon (男聲)",
+    "audioSrc": "assets/audio/fri-global.mp3",
+    "sourceName": "CNN World",
+    "sourceDateNote": "改寫自 2026 年 12 月 16 日 CNN 報導（週五將依當週最新國際新聞自動替換）",
+    "sourceUrl": "https://www.cnn.com/2026/12/16/world/video/g20-summit-us-china-froman-intv-ctw-121609aseg2-cnni-world-fast",
+    "cover": "assets/images/fri-global.jpg",
+    "title": "Economic Partnerships Take Centre Stage at G20",
+    "pushPreview": "本週五國際情勢示範期：從 G20 峰會看美中 AI 競逐與貿易夥伴關係（約 58 秒）",
+    "paragraphs": [
+      [
+        {
+          "text": "World leaders concluded the G20 summit with a clear emphasis on building resilient economic partnerships amid shifting global alliances.",
+          "shadow": "World leaders concluded the G20 summit / with a clear **EMPHASIS** / on building resilient economic **PARTNERSHIPS** / amid shifting global alliances. //"
+        },
+        {
+          "text": "In a CNN interview reviewing the talks, former U.S. Trade Representative Michael Froman highlighted how trade diplomacy now sits directly alongside technology policy.",
+          "shadow": "In a CNN interview, / former U.S. Trade Representative Michael Froman / highlighted how **TRADE** diplomacy / now sits alongside **TECHNOLOGY** policy. //"
+        }
+      ],
+      [
+        {
+          "text": "At the centre of the discussions was the intensifying competition between Washington and Beijing over artificial intelligence and advanced computing chips.",
+          "shadow": "At the **CENTRE** of the discussions / was the intensifying competition / between Washington and Beijing / over AI and **COMPUTING CHIPS**. //"
+        },
+        {
+          "text": "With supply chains under close review, both allies and rivals are seeking leverage to secure strategic components without triggering broader economic disruption.",
+          "shadow": "With supply chains under close review, / both allies and rivals are seeking **LEVERAGE** / to secure strategic components / without broader **DISRUPTION**. //"
+        }
+      ],
+      [
+        {
+          "text": "Beyond the world’s two largest economies, the summit also underscored growing diplomatic interest in Central Asia as a bridge for energy and trade.",
+          "shadow": "Beyond the world’s two largest economies, / the summit also underscored growing interest / in **CENTRAL ASIA** / as a bridge for energy and trade. //"
+        },
+        {
+          "text": "For global observers, the stakes are straightforward: future economic stability depends on whether major powers can manage fierce rivalry through practical agreements.",
+          "shadow": "For global observers, / the **STAKES** are straightforward: // future stability depends on managing **RIVALRY** / through practical agreements. //"
+        }
+      ]
+    ],
+    "vocab": [
+      {
+        "term": "partnership",
+        "audioSrc": "assets/audio/vocab-partnership.mp3",
+        "pos": "noun",
+        "ipa": "/ˈpɑːt.nə.ʃɪp/",
+        "def": "A formal or cooperative relationship in which two or more groups work together toward shared goals.",
+        "example": "The two nations signed a new economic partnership focused on clean energy."
+      },
+      {
+        "term": "leverage",
+        "audioSrc": "assets/audio/vocab-leverage.mp3",
+        "pos": "noun",
+        "ipa": "/ˈliː.vər.ɪdʒ/",
+        "def": "The power or advantage used to influence a negotiation or achieve a desired outcome.",
+        "example": "Diversified supply chains give manufacturers more leverage during price talks."
+      },
+      {
+        "term": "stake",
+        "audioSrc": "assets/audio/vocab-stake.mp3",
+        "pos": "noun",
+        "ipa": "/steɪk/",
+        "def": "What is at risk or could be gained or lost in a particular situation (often plural: the stakes).",
+        "example": "With regional trade routes affected, the stakes for the summit were unusually high."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "What was the main theme highlighted as G20 leaders wrapped up their summit?",
+        "options": [
+          "Economic partnerships alongside shifting alliances.",
+          "Ending all international trade in energy.",
+          "Replacing the G20 with a single regional currency."
+        ],
+        "answer": 0,
+        "rationale": "The CNN report focuses on G20 leaders wrapping up the summit with emphasis on economic partnerships."
+      },
+      {
+        "q": "Which competition sat at the centre of the discussions reviewed by Michael Froman?",
+        "options": [
+          "Space tourism licensing in Europe.",
+          "The U.S.–China race over AI and computing chips.",
+          "Agricultural subsidies in South America."
+        ],
+        "answer": 1,
+        "rationale": "The passage highlights the intensifying U.S.–China competition over artificial intelligence and computing chips."
+      },
+      {
+        "q": "Why did Central Asia receive diplomatic attention during the summit?",
+        "options": [
+          "It served as a potential bridge for energy and trade.",
+          "It hosted the headquarters of all G20 central banks.",
+          "It proposed eliminating technology policy discussions."
+        ],
+        "answer": 0,
+        "rationale": "The final paragraph notes growing diplomatic interest in Central Asia as a bridge for energy and trade."
+      }
+    ]
+  }
+]
