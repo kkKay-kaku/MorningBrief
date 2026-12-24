@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data.json"
 AUDIO_DIR = ROOT / "assets" / "audio"
 
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 SLOT_CONFIG = {
