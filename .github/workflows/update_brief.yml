@@ -1,0 +1,55 @@
+name: Update Morning Brief (Mon / Wed / Fri)
+
+on:
+  schedule:
+    # 台灣時間 (UTC+8) 週一、三、五早上 06:30 執行
+    # 對應 UTC 時間為週日、二、四 22:30
+    - cron: '30 22 * * 0,2,4'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: '手動指定要更新的主題（留空則依星期自動判斷）'
+        required: false
+        default: ''
+        type: choice
+        options:
+          - ''
+          - 'mon-tech'
+          - 'wed-edu'
+          - 'fri-global'
+
+permissions:
+  contents: write
+
+jobs:
+  update-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Generate brief text & AI MP3 audio
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TARGET_SLOT: ${{ inputs.slot }}
+        run: python scripts/update_brief.py
+
+      - name: Commit and push updated data & audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json assets/audio/
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: auto-update Morning Brief ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
