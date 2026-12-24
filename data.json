@@ -217,106 +217,106 @@
     "id": "fri-global",
     "shortDay": "週五",
     "shortTheme": "國際情勢",
-    "windowLabel": "當週示範",
-    "dayTag": "週五 · 國際情勢 · 示範期",
-    "durationLabel": "0:58",
-    "durationSec": 58,
-    "narratorLabel": "AI 英式主播 · Charon (男聲)",
+    "windowLabel": "當週重點",
+    "dayTag": "週五 · 國際情勢 · 當週",
+    "durationLabel": "0:40",
+    "durationSec": 40,
+    "narratorLabel": "AI 英式主播 · Ryan (男聲)",
     "audioSrc": "assets/audio/fri-global.mp3",
-    "sourceName": "CNN World",
-    "sourceDateNote": "改寫自 2026 年 12 月 16 日 CNN 報導（週五將依當週最新國際新聞自動替換）",
-    "sourceUrl": "https://www.cnn.com/2026/12/16/world/video/g20-summit-us-china-froman-intv-ctw-121609aseg2-cnni-world-fast",
+    "sourceName": "BBC World",
+    "sourceDateNote": "改寫自 2026 年 12 月 24 日 BBC World 報導（烏俄兩國實施兩天聖誕停火）",
+    "sourceUrl": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
     "cover": "assets/images/fri-global.jpg",
-    "title": "Economic Partnerships Take Centre Stage at G20",
-    "pushPreview": "本週五國際情勢示範期：從 G20 峰會看美中 AI 競逐與貿易夥伴關係（約 58 秒）",
+    "title": "Ukraine And Russia Begin Two-Day Christmas Ceasefire",
+    "pushPreview": "烏俄迎來戰後首次全國停火，暫時緩解戰火。立即學習 B2 關鍵字！",
     "paragraphs": [
       [
         {
-          "text": "World leaders concluded the G20 summit with a clear emphasis on building resilient economic partnerships amid shifting global alliances.",
-          "shadow": "World leaders concluded the G20 summit / with a clear **EMPHASIS** / on building resilient economic **PARTNERSHIPS** / amid shifting global alliances. //"
+          "text": "A two-day Christmas ceasefire between Ukraine and Russia has officially come into force.",
+          "shadow": "A two-day Christmas **CEASEFIRE** / between Ukraine and Russia / has officially come into force //"
         },
         {
-          "text": "In a CNN interview reviewing the talks, former U.S. Trade Representative Michael Froman highlighted how trade diplomacy now sits directly alongside technology policy.",
-          "shadow": "In a CNN interview, / former U.S. Trade Representative Michael Froman / highlighted how **TRADE** diplomacy / now sits alongside **TECHNOLOGY** policy. //"
+          "text": "This temporary truce follows a period of intense and heavy bombardment in the region.",
+          "shadow": "This temporary **TRUCE** / follows a period of intense bombardment / in the region //"
         }
       ],
       [
         {
-          "text": "At the centre of the discussions was the intensifying competition between Washington and Beijing over artificial intelligence and advanced computing chips.",
-          "shadow": "At the **CENTRE** of the discussions / was the intensifying competition / between Washington and Beijing / over AI and **COMPUTING CHIPS**. //"
+          "text": "Ukrainians are desperately hoping this agreement will bring some much-needed relief.",
+          "shadow": "Ukrainians are desperately **HOPING** / this agreement will bring relief / at the end of the year //"
         },
         {
-          "text": "With supply chains under close review, both allies and rivals are seeking leverage to secure strategic components without triggering broader economic disruption.",
-          "shadow": "With supply chains under close review, / both allies and rivals are seeking **LEVERAGE** / to secure strategic components / without broader **DISRUPTION**. //"
+          "text": "It marks the very first nationwide halt to fighting since the spring.",
+          "shadow": "It marks the very first **NATIONWIDE** / halt to fighting / since the spring //"
         }
       ],
       [
         {
-          "text": "Beyond the world’s two largest economies, the summit also underscored growing diplomatic interest in Central Asia as a bridge for energy and trade.",
-          "shadow": "Beyond the world’s two largest economies, / the summit also underscored growing interest / in **CENTRAL ASIA** / as a bridge for energy and trade. //"
+          "text": "Both sides face heavy scrutiny as citizens navigate another difficult winter of war.",
+          "shadow": "Both sides face heavy scrutiny / as citizens navigate another difficult **WINTER** / of war //"
         },
         {
-          "text": "For global observers, the stakes are straightforward: future economic stability depends on whether major powers can manage fierce rivalry through practical agreements.",
-          "shadow": "For global observers, / the **STAKES** are straightforward: // future stability depends on managing **RIVALRY** / through practical agreements. //"
+          "text": "People across the country are trying to find moments of peace during the holidays.",
+          "shadow": "People across the country / are trying to find moments of peace / during the **HOLIDAYS** //"
         }
       ]
     ],
     "vocab": [
       {
-        "term": "partnership",
-        "audioSrc": "assets/audio/vocab-partnership.mp3",
+        "term": "ceasefire",
+        "audioSrc": "assets/audio/fri-global-vocab-1.mp3",
         "pos": "noun",
-        "ipa": "/ˈpɑːt.nə.ʃɪp/",
-        "def": "A formal or cooperative relationship in which two or more groups work together toward shared goals.",
-        "example": "The two nations signed a new economic partnership focused on clean energy."
+        "ipa": "/ˈsiːsˌfaɪər/",
+        "def": "An agreement to stop fighting, a truce.",
+        "example": "The two countries declared a temporary ceasefire during the holidays."
       },
       {
-        "term": "leverage",
-        "audioSrc": "assets/audio/vocab-leverage.mp3",
+        "term": "bombardment",
+        "audioSrc": "assets/audio/fri-global-vocab-2.mp3",
         "pos": "noun",
-        "ipa": "/ˈliː.vər.ɪdʒ/",
-        "def": "The power or advantage used to influence a negotiation or achieve a desired outcome.",
-        "example": "Diversified supply chains give manufacturers more leverage during price talks."
+        "ipa": "/bɑːmˈbɑːrdmənt/",
+        "def": "A continuous attack with bombs, shells, or other missiles.",
+        "example": "The city suffered heavy bombardment before the truce took effect."
       },
       {
-        "term": "stake",
-        "audioSrc": "assets/audio/vocab-stake.mp3",
-        "pos": "noun",
-        "ipa": "/steɪk/",
-        "def": "What is at risk or could be gained or lost in a particular situation (often plural: the stakes).",
-        "example": "With regional trade routes affected, the stakes for the summit were unusually high."
+        "term": "nationwide",
+        "audioSrc": "assets/audio/fri-global-vocab-3.mp3",
+        "pos": "adjective",
+        "ipa": "/ˌneɪʃənˈwaɪd/",
+        "def": "Existing or happening in all parts of a country.",
+        "example": "This is the first nationwide truce since the spring."
       }
     ],
     "quiz": [
       {
-        "q": "What was the main theme highlighted as G20 leaders wrapped up their summit?",
+        "q": "How long is the Christmas ceasefire between Ukraine and Russia?",
         "options": [
-          "Economic partnerships alongside shifting alliances.",
-          "Ending all international trade in energy.",
-          "Replacing the G20 with a single regional currency."
+          "Two days",
+          "One week",
+          "Two weeks"
         ],
         "answer": 0,
-        "rationale": "The CNN report focuses on G20 leaders wrapping up the summit with emphasis on economic partnerships."
+        "rationale": "The text states that a two-day Christmas ceasefire is in force."
       },
       {
-        "q": "Which competition sat at the centre of the discussions reviewed by Michael Froman?",
+        "q": "What kind of truce is this for Ukraine?",
         "options": [
-          "Space tourism licensing in Europe.",
-          "The U.S.–China race over AI and computing chips.",
-          "Agricultural subsidies in South America."
+          "The first regional truce of the winter",
+          "The first nationwide truce since the spring",
+          "The final peace treaty of the war"
         ],
         "answer": 1,
-        "rationale": "The passage highlights the intensifying U.S.–China competition over artificial intelligence and computing chips."
+        "rationale": "The passage notes it is the very first nationwide halt to fighting since the spring."
       },
       {
-        "q": "Why did Central Asia receive diplomatic attention during the summit?",
+        "q": "How are Ukrainians feeling about the agreement?",
         "options": [
-          "It served as a potential bridge for energy and trade.",
-          "It hosted the headquarters of all G20 central banks.",
-          "It proposed eliminating technology policy discussions."
+          "Hoping it will bring some relief",
+          "Completely unconcerned about it",
+          "Angry that it started in winter"
         ],
         "answer": 0,
-        "rationale": "The final paragraph notes growing diplomatic interest in Central Asia as a bridge for energy and trade."
+        "rationale": "Ukrainians are hoping the truce will bring some much-needed relief at the end of the year."
       }
     ]
   }
