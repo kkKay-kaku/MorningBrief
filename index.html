@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Morning Brief — B2–C1 英語晨間精讀原型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#F4F0E2',
+            cream: '#FFFDF8',
+            peach: '#F4BAA3',
+            sage: '#A6C8E2',
+            moss: '#619DC6',
+            mossDark: '#3E759B',
+            ink: '#1E2E3B',
+            inkMuted: '#425666',
+            inkSoft: '#5F7382'
+          },
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --blush: #F4F0E2;
+      --cream: #FFFDF8;
+      --peach: #F4BAA3;
+      --sage: #A6C8E2;
+      --moss: #619DC6;
+      --moss-dark: #3E759B;
+      --ink: #1E2E3B;
+      --ink-muted: #425666;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--blush);
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(244, 186, 163, 0.36) 0%, transparent 44%),
+        radial-gradient(circle at 90% 90%, rgba(166, 200, 226, 0.40) 0%, transparent 46%);
+      color: var(--ink);
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .app-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 14px 104px;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 20px 24px 112px;
+      }
+    }
+
+    .surface-cream {
+      background-color: var(--cream);
+      border: 1px solid rgba(97, 157, 198, 0.24);
+      box-shadow: 0 8px 28px rgba(30, 46, 59, 0.06);
+    }
+
+    .surface-sage {
+      background-color: rgba(166, 200, 226, 0.30);
+      border: 1px solid rgba(97, 157, 198, 0.32);
+    }
+
+    .pill-active {
+      background-color: var(--moss);
+      color: var(--cream);
+      border-color: var(--moss);
+      box-shadow: 0 4px 12px rgba(97, 157, 198, 0.32);
+    }
+
+    .pill-inactive {
+      background-color: var(--cream);
+      color: var(--ink);
+      border-color: rgba(97, 157, 198, 0.34);
+    }
+
+    .reading-sentence {
+      border-radius: 8px;
+      padding: 2px 4px;
+      margin: 0 -4px;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .reading-sentence:hover {
+      background-color: rgba(166, 200, 226, 0.28);
+    }
+
+    .reading-sentence.is-speaking {
+      background-color: rgba(166, 200, 226, 0.50);
+      box-shadow: 0 0 0 2px rgba(97, 157, 198, 0.30);
+    }
+
+    .vocab-mark {
+      background-color: rgba(244, 186, 163, 0.48);
+      border-bottom: 2px solid var(--moss);
+      border-radius: 4px;
+      padding: 0 3px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .vocab-mark:hover {
+      background-color: rgba(166, 200, 226, 0.60);
+    }
+
+    .shadow-slash {
+      color: var(--moss-dark);
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92em;
+      padding: 0 2px;
+      background-color: rgba(166, 200, 226, 0.36);
+      border-radius: 4px;
+      margin: 0 1px;
+    }
+
+    .shadow-stress {
+      text-decoration: underline;
+      text-decoration-color: var(--moss);
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 4px;
+      font-weight: 700;
+    }
+
+    /* Waveform animation */
+    .wave-bar {
+      width: 4px;
+      border-radius: 9999px;
+      background-color: var(--moss);
+      transition: height 0.18s ease;
+    }
+
+    .wave-bar.muted {
+      background-color: var(--sage);
+    }
+
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    .is-playing .wave-bar {
+      animation: wavePulse 1.05s ease-in-out infinite;
+    }
+    .is-playing .wave-bar:nth-child(2n) { animation-delay: 0.15s; }
+    .is-playing .wave-bar:nth-child(3n) { animation-delay: 0.32s; }
+    .is-playing .wave-bar:nth-child(4n) { animation-delay: 0.48s; }
+
+    /* Push notification toast */
+    .toast-enter {
+      transform: translateY(-130%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .toast-enter.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 12px;
+      width: min(calc(100% - 24px), 560px);
+      background-color: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(97, 157, 198, 0.34);
+      box-shadow: 0 12px 32px rgba(30, 46, 59, 0.12);
+      z-index: 40;
+    }
+
+    /* Toggle switch */
+    .toggle-track {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background-color: rgba(166, 200, 226, 0.50);
+      position: relative;
+      transition: background-color 0.2s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toggle-track.on {
+      background-color: var(--moss);
+    }
+    .toggle-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background-color: var(--cream);
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 4px rgba(30, 46, 59, 0.18);
+    }
+    .toggle-track.on .toggle-thumb {
+      transform: translateX(20px);
+    }
+
+    /* Custom range input */
+    input[type="range"].brief-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--sage);
+      outline: none;
+    }
+    input[type="range"].brief-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--moss);
+      border: 2px solid var(--cream);
+      box-shadow: 0 1px 4px rgba(30, 46, 59, 0.24);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Simulated Push Notification Banner -->
+  <div id="pushToast" class="toast-enter fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[min(calc(100%-24px),440px)] surface-cream rounded-2xl p-3.5 shadow-xl border-moss/40" role="status" aria-live="polite">
+    <div class="flex items-start gap-3">
+      <div class="w-9 h-9 rounded-xl bg-moss text-cream flex items-center justify-center shrink-0 font-serif font-semibold text-base">
+        MB
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-mossDark tracking-wide">MORNING BRIEF · <span id="toastTime">07:30</span></span>
+          <button id="dismissToastBtn" class="text-xs text-inkSoft hover:text-ink px-1.5 py-0.5 rounded" aria-label="關閉通知">關閉</button>
+        </div>
+        <p id="toastTitle" class="text-sm font-semibold text-ink mt-0.5 leading-snug"></p>
+        <p id="toastSubtitle" class="text-xs text-inkMuted mt-0.5 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Vocab Popover Sheet -->
+  <div id="vocabModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/25 backdrop-blur-[2px] p-3" role="dialog" aria-modal="true" aria-labelledby="vocabModalTerm">
+    <div class="surface-cream w-full max-w-md rounded-3xl p-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="vocabModalPos" class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sage/45 text-ink"></span>
+          <h3 id="vocabModalTerm" class="font-serif text-2xl font-semibold text-ink mt-1.5"></h3>
+          <p id="vocabModalIpa" class="text-xs text-inkSoft font-mono mt-0.5"></p>
+        </div>
+        <button id="vocabModalSpeakBtn" class="px-3 py-2 rounded-full bg-moss text-cream text-xs font-medium hover:bg-mossDark transition flex items-center gap-1.5 shrink-0" type="button">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          朗讀
+        </button>
+      </div>
+      <p id="vocabModalDef" class="text-sm text-ink mt-3 leading-relaxed"></p>
+      <div class="mt-3 p-3 rounded-2xl bg-peach/30 border border-peach/60">
+        <span class="block text-[11px] font-semibold text-mossDark uppercase tracking-wider mb-1">Example</span>
+        <p id="vocabModalExample" class="text-sm text-ink italic leading-relaxed"></p>
+      </div>
+      <button id="closeVocabModalBtn" class="mt-4 w-full py-2.5 rounded-xl bg-sage/45 text-ink text-sm font-semibold hover:bg-sage/65 transition" type="button">關閉</button>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="pt-4 pb-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-moss text-cream flex items-center justify-center font-serif text-lg font-semibold shadow-sm shrink-0">
+          MB
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg font-semibold text-ink tracking-tight leading-tight truncate">Morning Brief</h1>
+          <p class="text-xs text-inkMuted truncate">B2–C1 · 3 分鐘晨間閱讀與單人主播音檔</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="streakBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-peach/38 text-ink border border-peach/70 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-moss"></span>
+          已完成 <span id="completedCount">0</span>/3
+        </span>
+      </div>
+    </header>
+
+    <!-- Weekly Episode Switcher -->
+    <section aria-label="每週主題切換" class="mt-2">
+      <div id="episodeSwitcher" class="grid grid-cols-3 gap-2"></div>
+    </section>
+
+    <!-- View 1: Today / Reading & Podcast -->
+    <main id="viewRead" class="mt-4 space-y-4">
+      <!-- Hero Card -->
+      <article class="surface-cream rounded-3xl overflow-hidden">
+        <div class="relative aspect-[16/9] w-full bg-cream overflow-hidden">
+          <img id="episodeCover" src="" alt="" class="w-full h-full object-cover" />
+          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(30, 46, 59, 0.78) 0%, rgba(30, 46, 59, 0.22) 48%, transparent 75%);"></div>
+          <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+            <span id="episodeDayTag" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-moss text-cream shadow-sm"></span>
+            <span id="episodeLevelTag" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cream/95 text-ink">CEFR B2–C1</span>
+          </div>
+          <div class="absolute top-3 right-3">
+            <span id="episodeDurationTag" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cream/95 text-ink"></span>
+          </div>
+          <div class="absolute bottom-3 left-4 right-4 text-cream">
+            <p id="episodeSourceLabel" class="text-[11px] font-medium uppercase tracking-wider opacity-95"></p>
+            <h2 id="episodeTitle" class="font-serif text-xl sm:text-2xl font-semibold leading-snug mt-0.5 drop-shadow-sm"></h2>
+          </div>
+        </div>
+
+        <div class="px-4 py-3 sm:px-5 flex flex-wrap items-center justify-between gap-2 bg-cream border-t border-moss/15">
+          <p id="episodeDateNote" class="text-xs text-inkMuted"></p>
+          <a id="episodeSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-mossDark hover:underline inline-flex items-center gap-1">
+            查看原始報導
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Single-Narrator AI Podcast Player -->
+      <section class="surface-cream rounded-3xl p-4 sm:p-5" aria-label="單人主播音檔播放器">
+        <div class="flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-mossDark uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-moss"></span>
+              AI 單人主播朗讀
+            </span>
+            <p id="playerSubtitle" class="text-xs text-inkMuted mt-0.5 truncate">清晰語速・適合精聽與逐句跟讀</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0" role="group" aria-label="語速調整">
+            <button data-rate="0.85" class="rate-btn px-2.5 py-1 rounded-full text-xs font-semibold transition border border-moss/30" type="button">0.85x</button>
+            <button data-rate="1" class="rate-btn px-2.5 py-1 rounded-full text-xs font-semibold transition border border-moss/30" type="button">1.0x</button>
+            <button data-rate="1.15" class="rate-btn px-2.5 py-1 rounded-full text-xs font-semibold transition border border-moss/30" type="button">1.15x</button>
+          </div>
+        </div>
+
+        <!-- Waveform + Controls -->
+        <div id="playerVisual" class="mt-4 flex items-center gap-3">
+          <button id="playPauseBtn" class="w-12 h-12 rounded-full bg-moss text-cream flex items-center justify-center shadow-md hover:bg-mossDark active:scale-95 transition shrink-0" type="button" aria-label="播放或暫停朗讀">
+            <svg id="playIcon" class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg id="pauseIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-1 h-7 mb-1.5" id="waveformBars" aria-hidden="true"></div>
+            <input id="progressSlider" class="brief-slider" type="range" min="0" max="100" value="0" aria-label="播放進度" />
+            <div class="flex items-center justify-between text-[11px] font-medium text-inkMuted mt-1">
+              <span id="elapsedLabel">0:00</span>
+              <span id="sentenceProgressLabel">句 0 / 0</span>
+              <span id="totalDurationLabel">2:40</span>
+            </div>
+          </div>
+
+          <button id="restartAudioBtn" class="w-9 h-9 rounded-full bg-sage/45 text-ink flex items-center justify-center hover:bg-sage/70 transition shrink-0" type="button" aria-label="從頭播放">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          </button>
+        </div>
+
+        <audio id="episodeAudio" preload="metadata"></audio>
+        <audio id="vocabAudio" preload="none"></audio>
+        <div class="mt-3 pt-3 border-t border-moss/15 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2.5 py-1 rounded-full bg-peach/38 border border-peach/65 text-[11px] font-semibold text-ink" id="narratorBadge">AI 英式主播</span>
+          </div>
+          <span id="audioStatusMsg" class="text-[11px] text-inkSoft">已內建真實 AI 語音・點擊播放即可聆聽</span>
+        </div>
+      </section>
+
+      <!-- Reading Passage Card -->
+      <section class="surface-cream rounded-3xl p-4 sm:p-6" aria-label="短篇閱讀內文">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-moss/20">
+          <span class="text-xs font-semibold text-ink">短篇閱讀文本</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="toggleShadowBtn" class="px-3 py-1.5 rounded-full text-xs font-semibold transition border flex items-center gap-1.5" type="button">
+              <span class="w-2 h-2 rounded-full bg-current opacity-80"></span>
+              跟讀標記
+            </button>
+            <button id="toggleVocabBtn" class="px-3 py-1.5 rounded-full text-xs font-semibold transition border flex items-center gap-1.5" type="button">
+              <span class="w-2 h-2 rounded-full bg-current opacity-80"></span>
+              單字標亮 (3)
+            </button>
+          </div>
+        </div>
+
+        <!-- Shadowing Legend (visible when shadowing toggle is ON) -->
+        <div id="shadowLegend" class="mb-4 px-3 py-2 rounded-xl bg-sage/30 border border-moss/25 text-xs text-ink flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span><span class="shadow-slash">/</span> 短停頓</span>
+          <span><span class="shadow-slash">//</span> 句間停頓</span>
+          <span><span class="shadow-stress">底線粗體</span> 句中重音</span>
+        </div>
+
+        <div id="readingBody" class="space-y-4 font-serif text-[17px] sm:text-[18px] leading-[1.82] text-ink"></div>
+
+        <!-- Action Footer -->
+        <div class="mt-6 pt-4 border-t border-moss/20 flex flex-wrap items-center justify-between gap-3">
+          <button id="goToQuizBtn" class="px-4 py-2.5 rounded-xl bg-sage/55 text-ink text-xs sm:text-sm font-semibold hover:bg-sage/80 transition inline-flex items-center gap-1.5" type="button">
+            練習 3 個單字與測驗
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <button id="markCompleteBtn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5" type="button"></button>
+        </div>
+      </section>
+    </main>
+
+    <!-- View 2: Vocabulary (3 items) & Quiz (3 MCQs) -->
+    <main id="viewPractice" class="hidden mt-4 space-y-4">
+      <section class="surface-cream rounded-3xl p-4 sm:p-6">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-ink">本篇精選常用字詞（3 個）</h2>
+            <p class="text-xs text-inkMuted mt-0.5">已內建 AI 英式單字與例句朗讀 MP3，點擊即播</p>
+          </div>
+          <span id="practiceEpisodeBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sage/50 text-ink shrink-0"></span>
+        </div>
+        <div id="vocabList" class="space-y-3"></div>
+      </section>
+
+      <section class="surface-cream rounded-3xl p-4 sm:p-6">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-ink">閱讀與聽力理解測驗</h2>
+            <p class="text-xs text-inkMuted mt-0.5">共 3 題選擇題，作答後立即批改與解析</p>
+          </div>
+          <span id="quizScoreBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-blush text-ink border border-moss/30 shrink-0">0 / 3</span>
+        </div>
+        <div id="quizContainer" class="space-y-4"></div>
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-moss/20">
+          <button id="resetQuizBtn" class="px-4 py-2 rounded-xl bg-sage/45 text-ink text-xs font-semibold hover:bg-sage/70 transition" type="button">重新作答</button>
+          <p id="quizFeedbackMsg" class="text-xs font-medium text-inkMuted"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- View 3: Morning Push Schedule & Palette Spec -->
+    <main id="viewSchedule" class="hidden mt-4 space-y-4">
+      <section class="surface-cream rounded-3xl p-4 sm:p-6">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-ink">上午推播排程設定</h2>
+            <p class="text-xs text-inkMuted mt-0.5">每週一、三、五定時提醒當日 3 分鐘短篇與音檔</p>
+          </div>
+          <button id="previewPushBtn" class="px-3.5 py-2 rounded-xl bg-moss text-cream text-xs font-semibold hover:bg-mossDark transition shadow-sm shrink-0" type="button">
+            預覽推播通知
+          </button>
+        </div>
+
+        <div class="surface-sage rounded-2xl p-3.5 flex items-center justify-between gap-3 mb-4">
+          <div>
+            <label for="pushTimeInput" class="text-xs font-semibold text-ink block">預設推播時間</label>
+            <p class="text-[11px] text-inkMuted">手機與平板端皆可於早晨通勤時開啟</p>
+          </div>
+          <input id="pushTimeInput" type="time" value="07:30" class="px-3 py-1.5 rounded-xl bg-cream border border-moss/35 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-moss/40" />
+        </div>
+
+        <div id="scheduleRows" class="space-y-2.5"></div>
+      </section>
+
+      <!-- Rolling Content Retention / Auto-Cleanup Policy -->
+      <section class="surface-cream rounded-3xl p-4 sm:p-6">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-semibold text-ink">舊內容自動刪除規則</h3>
+            <p class="text-xs text-inkMuted mt-1 leading-relaxed">
+              正式上線後採「滾動更新」：每週一、三、五新內容推播上線時，系統會自動移除前一輪過期文章與音檔，只保留當週最新集數以節省儲存空間。
+            </p>
+          </div>
+          <button type="button" id="autoCleanupToggle" class="toggle-track on" role="switch" aria-checked="true" aria-label="切換舊內容自動刪除">
+            <span class="toggle-thumb"></span>
+          </button>
+        </div>
+        <div class="mt-3.5 pt-3.5 border-t border-moss/20 flex flex-wrap items-center justify-between gap-2">
+          <span id="retentionStatusText" class="text-[11px] font-medium text-mossDark">已啟用：僅保留當期 3 篇內容</span>
+          <button type="button" id="clearProgressBtn" class="px-3 py-1.5 rounded-xl bg-peach/40 border border-peach/70 text-xs font-semibold text-ink hover:bg-sage/40 transition">
+            模擬更新：清除舊進度與作答
+          </button>
+        </div>
+        <p id="cleanupToastMsg" class="hidden mt-2.5 text-xs font-medium text-mossDark bg-sage/30 border border-moss/25 rounded-xl px-3 py-2"></p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Sticky Bottom Navigation Bar (Phone & Tablet friendly) -->
+  <nav class="bottom-nav rounded-2xl p-1.5" aria-label="主要導覽">
+    <div class="grid grid-cols-3 gap-1">
+      <button data-tab="read" class="nav-btn py-2.5 px-2 rounded-xl text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition" type="button">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>今日精讀</span>
+      </button>
+      <button data-tab="practice" class="nav-btn py-2.5 px-2 rounded-xl text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition" type="button">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>單字與測驗</span>
+      </button>
+      <button data-tab="schedule" class="nav-btn py-2.5 px-2 rounded-xl text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition" type="button">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>推播排程</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // Grounded December 2026 episodes matching the user's schedule & sources
+    let EPISODES = [];
+
+
+    // Safe localStorage wrapper
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('morning_brief_state_v1');
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return {
+        completed: {},
+        quizAnswers: {},
+        schedule: {
+          'mon-tech': true,
+          'wed-edu': true,
+          'fri-global': true
+        },
+        pushTime: '07:30',
+        autoCleanup: true
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('morning_brief_state_v1', JSON.stringify(appState));
+      } catch (_) {}
+    }
+
+    const appState = loadState();
+    let activeEpisodeId = null;
+    let activeTab = 'read';
+    let showShadow = false;
+    let showVocab = true;
+    let playbackRate = 1;
+    let isPlaying = false;
+    let currentSentenceIdx = -1;
+    let timerInterval = null;
+    let elapsedSec = 0;
+    let selectedVoiceName = '';
+    let availableVoices = [];
+    let speechSeqId = 0;
+    let toastTimer = null;
+
+    function getEpisode() {
+      return EPISODES.find(ep => ep.id === activeEpisodeId) || EPISODES[0];
+    }
+
+    function getFlatSentences(ep) {
+      const list = [];
+      ep.paragraphs.forEach(p => {
+        p.forEach(s => list.push(s));
+      });
+      return list;
+    }
+
+    function formatTime(sec) {
+      const clamped = Math.max(0, Math.floor(sec));
+      const m = Math.floor(clamped / 60);
+      const s = clamped % 60;
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    // Build subtle static waveform bars
+    function buildWaveform() {
+      const container = document.getElementById('waveformBars');
+      const heights = [38, 68, 52, 86, 44, 96, 62, 78, 48, 92, 64, 82, 42, 74, 58, 90, 50, 70, 44, 62, 84, 54, 72, 40];
+      container.innerHTML = heights.map((h, i) =>
+        `<div class="wave-bar ${i > 11 ? 'muted' : ''}" style="height:${h}%"></div>`
+      ).join('');
+    }
+
+    const audioEl = document.getElementById('episodeAudio');
+    const vocabAudioEl = document.getElementById('vocabAudio');
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoices = voices.filter(v => /^en[-_]/i.test(v.lang));
+      availableVoices = enVoices.length ? enVoices : voices;
+      if (availableVoices.length && !selectedVoiceName) {
+        selectedVoiceName = availableVoices[0].name;
+      }
+    }
+
+    function getSelectedVoice() {
+      return availableVoices.find(v => v.name === selectedVoiceName) || null;
+    }
+
+    function loadEpisodeAudio(ep) {
+      if (!audioEl) return;
+      if (audioEl.dataset.loadedEp !== ep.id) {
+        audioEl.pause();
+        audioEl.src = ep.audioSrc;
+        audioEl.dataset.loadedEp = ep.id;
+        audioEl.playbackRate = playbackRate;
+        audioEl.load();
+      }
+      const badge = document.getElementById('narratorBadge');
+      if (badge) badge.textContent = ep.narratorLabel || 'AI 英式主播';
+    }
+
+    function stopSpeech() {
+      speechSeqId += 1;
+      isPlaying = false;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      if (audioEl) {
+        try { audioEl.pause(); } catch (_) {}
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      if (vocabAudioEl) {
+        try { vocabAudioEl.pause(); } catch (_) {}
+      }
+      updatePlayerUI();
+    }
+
+    function getAudioDuration(ep) {
+      if (audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+        return audioEl.duration;
+      }
+      return ep.durationSec;
+    }
+
+    function updateProgressReadout(ep) {
+      const sentences = getFlatSentences(ep);
+      const total = getAudioDuration(ep);
+      const pct = total > 0 ? Math.min(100, Math.round((elapsedSec / total) * 100)) : 0;
+      document.getElementById('progressSlider').value = pct;
+      document.getElementById('elapsedLabel').textContent = formatTime(elapsedSec);
+      document.getElementById('totalDurationLabel').textContent = formatTime(total);
+      const shownIdx = currentSentenceIdx >= 0 ? currentSentenceIdx + 1 : 0;
+      document.getElementById('sentenceProgressLabel').textContent = `句 ${shownIdx} / ${sentences.length}`;
+
+      const bars = document.querySelectorAll('#waveformBars .wave-bar');
+      const activeBars = Math.round((pct / 100) * bars.length);
+      bars.forEach((b, i) => {
+        b.classList.toggle('muted', i >= Math.max(1, activeBars));
+      });
+    }
+
+    function updatePlayerUI() {
+      document.getElementById('playIcon').classList.toggle('hidden', isPlaying);
+      document.getElementById('pauseIcon').classList.toggle('hidden', !isPlaying);
+      document.getElementById('playerVisual').classList.toggle('is-playing', isPlaying);
+
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        const rate = parseFloat(btn.dataset.rate);
+        if (rate === playbackRate) {
+          btn.classList.add('pill-active');
+          btn.classList.remove('pill-inactive');
+        } else {
+          btn.classList.remove('pill-active');
+          btn.classList.add('pill-inactive');
+        }
+      });
+
+      document.querySelectorAll('.reading-sentence').forEach(el => {
+        const idx = parseInt(el.dataset.sidx, 10);
+        el.classList.toggle('is-speaking', idx === currentSentenceIdx);
+      });
+
+      updateProgressReadout(getEpisode());
+    }
+
+    function playEpisodeAudio(startAtSec = null) {
+      const ep = getEpisode();
+      loadEpisodeAudio(ep);
+      const sentences = getFlatSentences(ep);
+      const total = getAudioDuration(ep);
+      if (startAtSec !== null) {
+        try {
+          audioEl.currentTime = Math.max(0, Math.min(total - 0.1, startAtSec));
+        } catch (_) {}
+        elapsedSec = Math.max(0, startAtSec);
+      }
+      audioEl.playbackRate = playbackRate;
+      const playPromise = audioEl.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(() => {
+          isPlaying = true;
+          const approxIdx = Math.min(sentences.length - 1, Math.floor(((audioEl.currentTime || 0) / Math.max(1, total)) * sentences.length));
+          currentSentenceIdx = approxIdx;
+          document.getElementById('audioStatusMsg').textContent = `正在播放 AI 單人主播音檔（${playbackRate}x）`;
+          updatePlayerUI();
+        }).catch(() => {
+          isPlaying = false;
+          document.getElementById('audioStatusMsg').textContent = '請再點一次播放鍵以啟動音檔';
+          updatePlayerUI();
+        });
+      } else {
+        isPlaying = true;
+        updatePlayerUI();
+      }
+    }
+
+    function speakSentenceAt(idx, singleOnly = false) {
+      const ep = getEpisode();
+      const sentences = getFlatSentences(ep);
+      if (idx < 0 || idx >= sentences.length) {
+        stopSpeech();
+        currentSentenceIdx = -1;
+        return;
+      }
+      const total = getAudioDuration(ep);
+      const startSec = (idx / sentences.length) * total;
+      currentSentenceIdx = idx;
+      playEpisodeAudio(startSec);
+      document.getElementById('audioStatusMsg').textContent = singleOnly
+        ? `已跳轉至第 ${idx + 1} / ${sentences.length} 句跟讀位置`
+        : `正在朗讀第 ${idx + 1} / ${sentences.length} 句`;
+    }
+
+    if (audioEl) {
+      audioEl.addEventListener('timeupdate', () => {
+        const ep = getEpisode();
+        const sentences = getFlatSentences(ep);
+        const total = getAudioDuration(ep);
+        elapsedSec = audioEl.currentTime || 0;
+        const nextIdx = Math.min(sentences.length - 1, Math.floor((elapsedSec / Math.max(1, total)) * sentences.length));
+        if (nextIdx !== currentSentenceIdx) {
+          currentSentenceIdx = nextIdx;
+          document.querySelectorAll('.reading-sentence').forEach(el => {
+            const idx = parseInt(el.dataset.sidx, 10);
+            el.classList.toggle('is-speaking', idx === currentSentenceIdx);
+          });
+        }
+        updateProgressReadout(ep);
+      });
+      audioEl.addEventListener('loadedmetadata', () => {
+        updateProgressReadout(getEpisode());
+      });
+      audioEl.addEventListener('ended', () => {
+        isPlaying = false;
+        currentSentenceIdx = -1;
+        elapsedSec = getAudioDuration(getEpisode());
+        updatePlayerUI();
+        document.getElementById('audioStatusMsg').textContent = '播放完畢・可點選「單字與測驗」練習';
+      });
+      audioEl.addEventListener('pause', () => {
+        if (!audioEl.ended) {
+          isPlaying = false;
+          updatePlayerUI();
+        }
+      });
+    }
+
+    function playVocabAudio(item, btnEl = null) {
+      if (!item) return;
+      if (audioEl && !audioEl.paused) {
+        stopSpeech();
+      }
+      if (item.audioSrc && vocabAudioEl) {
+        try {
+          vocabAudioEl.pause();
+          vocabAudioEl.currentTime = 0;
+          vocabAudioEl.src = item.audioSrc;
+          const prevText = btnEl ? btnEl.textContent : '';
+          if (btnEl) btnEl.textContent = '播放中…';
+          vocabAudioEl.onended = () => {
+            if (btnEl) btnEl.textContent = prevText || '朗讀';
+          };
+          vocabAudioEl.onerror = () => {
+            if (btnEl) btnEl.textContent = prevText || '朗讀';
+          };
+          const p = vocabAudioEl.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              if (btnEl) btnEl.textContent = prevText || '朗讀';
+            });
+          }
+          return;
+        } catch (_) {}
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightVocabInText(htmlStr, vocabItems) {
+      if (!showVocab) return htmlStr;
+      let out = htmlStr;
+      vocabItems.forEach(item => {
+        const re = new RegExp(`\\b(${item.term}[a-z]*)\\b`, 'gi');
+        out = out.replace(re, `<button type="button" class="vocab-mark" data-term="${item.term}">$1</button>`);
+      });
+      return out;
+    }
+
+    function renderSentenceContent(sentenceObj, vocabItems) {
+      if (!showShadow) {
+        return highlightVocabInText(escapeHtml(sentenceObj.text), vocabItems);
+      }
+      // Single-pass replacement so '/' inside generated </span> tags is never touched
+      const html = escapeHtml(sentenceObj.shadow).replace(
+        /\*\*([^*]+)\*\*|(?<!\S)\/\/(?!\S)|(?<!\S)\/(?!\S)/g,
+        (match, stressText) => {
+          if (stressText) return `<span class="shadow-stress">${stressText}</span>`;
+          return `<span class="shadow-slash">${match}</span>`;
+        }
+      );
+      return highlightVocabInText(html, vocabItems);
+    }
+
+    function renderEpisodeSwitcher() {
+      const container = document.getElementById('episodeSwitcher');
+      container.innerHTML = EPISODES.map(ep => {
+        const active = ep.id === activeEpisodeId;
+        const done = Boolean(appState.completed[ep.id]);
+        return `
+          <button type="button" data-ep="${ep.id}"
+            class="rounded-2xl p-2.5 sm:p-3 border text-left transition ${active ? 'pill-active' : 'pill-inactive hover:bg-sage/20'}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-semibold ${active ? 'text-cream/90' : 'text-mossDark'}">${ep.shortDay}</span>
+              ${done ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full ${active ? 'bg-cream/25 text-cream' : 'bg-sage/60 text-ink'} font-semibold">完成</span>` : ''}
+            </div>
+            <div class="text-sm font-semibold mt-0.5 truncate">${ep.shortTheme}</div>
+            <div class="text-[10px] mt-0.5 truncate ${active ? 'text-cream/85' : 'text-inkSoft'}">${ep.windowLabel}</div>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-ep]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.ep === activeEpisodeId) return;
+          stopSpeech();
+          activeEpisodeId = btn.dataset.ep;
+          currentSentenceIdx = -1;
+          elapsedSec = 0;
+          renderAll();
+        });
+      });
+    }
+
+    function renderReadingView() {
+      const ep = getEpisode();
+      document.getElementById('episodeCover').src = ep.cover;
+      document.getElementById('episodeCover').alt = ep.title;
+      document.getElementById('episodeDayTag').textContent = ep.dayTag;
+      document.getElementById('episodeDurationTag').textContent = `約 ${ep.durationLabel}`;
+      document.getElementById('episodeSourceLabel').textContent = ep.sourceName;
+      document.getElementById('episodeTitle').textContent = ep.title;
+      document.getElementById('episodeDateNote').textContent = ep.sourceDateNote;
+      document.getElementById('episodeSourceLink').href = ep.sourceUrl;
+
+      // Toggle buttons state
+      const shadowBtn = document.getElementById('toggleShadowBtn');
+      const vocabBtn = document.getElementById('toggleVocabBtn');
+      shadowBtn.className = `px-3 py-1.5 rounded-full text-xs font-semibold transition border flex items-center gap-1.5 ${showShadow ? 'pill-active' : 'pill-inactive hover:bg-sage/25'}`;
+      vocabBtn.className = `px-3 py-1.5 rounded-full text-xs font-semibold transition border flex items-center gap-1.5 ${showVocab ? 'pill-active' : 'pill-inactive hover:bg-sage/25'}`;
+      document.getElementById('shadowLegend').classList.toggle('hidden', !showShadow);
+
+      // Paragraphs & clickable sentences
+      let flatIdx = 0;
+      const body = document.getElementById('readingBody');
+      body.innerHTML = ep.paragraphs.map(para => {
+        const inner = para.map(sObj => {
+          const idx = flatIdx++;
+          const speaking = idx === currentSentenceIdx ? ' is-speaking' : '';
+          return `<span class="reading-sentence${speaking}" data-sidx="${idx}">${renderSentenceContent(sObj, ep.vocab)}</span>`;
+        }).join(' ');
+        return `<p>${inner}</p>`;
+      }).join('');
+
+      // Sentence click => single-sentence shadowing playback
+      body.querySelectorAll('.reading-sentence').forEach(span => {
+        span.addEventListener('click', (e) => {
+          if (e.target.closest('.vocab-mark')) return;
+          const idx = parseInt(span.dataset.sidx, 10);
+          speakSentenceAt(idx, true);
+        });
+      });
+
+      // Inline vocab click => open modal
+      body.querySelectorAll('.vocab-mark').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const term = btn.dataset.term.toLowerCase();
+          const item = ep.vocab.find(v => v.term.toLowerCase() === term);
+          if (item) openVocabModal(item);
+        });
+      });
+
+      // Mark Complete button
+      const isDone = Boolean(appState.completed[ep.id]);
+      const doneBtn = document.getElementById('markCompleteBtn');
+      doneBtn.className = `px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5 ${isDone ? 'bg-sage/55 text-ink' : 'bg-moss text-cream hover:bg-mossDark shadow-sm'}`;
+      doneBtn.innerHTML = isDone
+        ? `<svg class="w-4 h-4 text-mossDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 已完成本篇`
+        : `標記為已完成`;
+
+      loadEpisodeAudio(ep);
+      updatePlayerUI();
+    }
+
+    function openVocabModal(item) {
+      document.getElementById('vocabModalPos').textContent = item.pos;
+      document.getElementById('vocabModalTerm').textContent = item.term;
+      document.getElementById('vocabModalIpa').textContent = item.ipa;
+      document.getElementById('vocabModalDef').textContent = item.def;
+      document.getElementById('vocabModalExample').textContent = item.example;
+      document.getElementById('vocabModalSpeakBtn').onclick = (e) => playVocabAudio(item, e.currentTarget);
+      document.getElementById('vocabModal').classList.remove('hidden');
+    }
+
+    function renderPracticeView() {
+      const ep = getEpisode();
+      document.getElementById('practiceEpisodeBadge').textContent = `${ep.shortDay} · ${ep.shortTheme}`;
+
+      // 3 Vocab cards
+      const vocabList = document.getElementById('vocabList');
+      vocabList.innerHTML = ep.vocab.map((item, idx) => `
+        <div class="rounded-2xl p-4 bg-peach/28 border border-peach/65">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-semibold text-mossDark">0${idx + 1}</span>
+                <span class="font-serif text-xl font-semibold text-ink">${item.term}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sage/55 text-ink">${item.pos}</span>
+              </div>
+              <p class="text-xs text-inkSoft font-mono mt-0.5">${item.ipa}</p>
+            </div>
+            <button type="button" data-speak-word="${idx}" class="px-3 py-1.5 rounded-full bg-cream border border-moss/35 text-xs font-semibold text-ink hover:bg-sage/40 transition shrink-0">
+              朗讀
+            </button>
+          </div>
+          <p class="text-sm text-ink mt-2.5 leading-relaxed">${item.def}</p>
+          <p class="text-xs sm:text-sm text-inkMuted italic mt-2 pl-3 border-l-2 border-moss">${item.example}</p>
+        </div>
+      `).join('');
+
+      vocabList.querySelectorAll('[data-speak-word]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = ep.vocab[parseInt(btn.dataset.speakWord, 10)];
+          playVocabAudio(item, btn);
+        });
+      });
+
+      // 3 MCQ Quiz questions
+      const savedAnswers = appState.quizAnswers[ep.id] || {};
+      const quizContainer = document.getElementById('quizContainer');
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      quizContainer.innerHTML = ep.quiz.map((qItem, qIdx) => {
+        const chosen = savedAnswers[qIdx];
+        const hasAnswered = chosen !== undefined;
+        if (hasAnswered) {
+          answeredCount += 1;
+          if (chosen === qItem.answer) correctCount += 1;
+        }
+        return `
+          <div class="rounded-2xl p-4 bg-blush/65 border border-peach/50">
+            <p class="text-sm font-semibold text-ink leading-snug">Q${qIdx + 1}. ${qItem.q}</p>
+            <div class="mt-3 space-y-2">
+              ${qItem.options.map((opt, oIdx) => {
+                let cls = 'bg-cream border-moss/30 text-ink hover:bg-sage/25';
+                if (hasAnswered) {
+                  if (oIdx === qItem.answer) {
+                    cls = 'bg-moss text-cream border-moss font-semibold';
+                  } else if (oIdx === chosen && chosen !== qItem.answer) {
+                    cls = 'bg-[#F4BAA3]/45 border-[#C46B50] text-[#5B2618]';
+                  } else {
+                    cls = 'bg-cream/65 border-moss/15 text-inkSoft';
+                  }
+                }
+                return `
+                  <button type="button" data-q="${qIdx}" data-o="${oIdx}"
+                    class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm leading-relaxed transition ${cls}">
+                    ${String.fromCharCode(65 + oIdx)}. ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${hasAnswered ? `
+              <p class="mt-2.5 text-xs text-inkMuted bg-cream/85 px-3 py-2 rounded-xl border border-moss/20">
+                <strong class="text-mossDark">${chosen === qItem.answer ? '答對了：' : '解析：'}</strong>${qItem.rationale}
+              </p>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      quizContainer.querySelectorAll('[data-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qIdx = parseInt(btn.dataset.q, 10);
+          const oIdx = parseInt(btn.dataset.o, 10);
+          if (!appState.quizAnswers[ep.id]) appState.quizAnswers[ep.id] = {};
+          appState.quizAnswers[ep.id][qIdx] = oIdx;
+          saveState();
+          renderPracticeView();
+        });
+      });
+
+      document.getElementById('quizScoreBadge').textContent = `${correctCount} / ${ep.quiz.length}`;
+      const feedback = document.getElementById('quizFeedbackMsg');
+      if (answeredCount === 0) {
+        feedback.textContent = '請點選各題選項作答。';
+      } else if (answeredCount < ep.quiz.length) {
+        feedback.textContent = `已作答 ${answeredCount} / ${ep.quiz.length} 題，繼續完成全部題目！`;
+      } else {
+        feedback.textContent = correctCount === ep.quiz.length
+          ? '滿分！本篇重點掌握得非常好。'
+          : `已完成作答，共答對 ${correctCount} / ${ep.quiz.length} 題。`;
+      }
+    }
+
+    function renderScheduleView() {
+      document.getElementById('pushTimeInput').value = appState.pushTime || '07:30';
+      renderRetentionUI();
+      const rows = document.getElementById('scheduleRows');
+      rows.innerHTML = EPISODES.map(ep => {
+        const on = appState.schedule[ep.id] !== false;
+        return `
+          <div class="rounded-2xl p-3.5 bg-peach/25 border border-peach/60 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-moss text-cream">${ep.shortDay}</span>
+                <span class="text-sm font-semibold text-ink">${ep.shortTheme}</span>
+                <span class="text-[11px] text-inkSoft">${ep.windowLabel}</span>
+              </div>
+              <p class="text-xs text-inkMuted mt-1 truncate">預計 ${appState.pushTime || '07:30'} 推播 · ${ep.sourceName}</p>
+            </div>
+            <button type="button" data-toggle-sched="${ep.id}" class="toggle-track ${on ? 'on' : ''}" role="switch" aria-checked="${on}" aria-label="切換${ep.shortDay}推播">
+              <span class="toggle-thumb"></span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      rows.querySelectorAll('[data-toggle-sched]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.toggleSched;
+          appState.schedule[id] = !(appState.schedule[id] !== false);
+          saveState();
+          renderScheduleView();
+        });
+      });
+    }
+
+    function updateCompletionHeader() {
+      const done = EPISODES.filter(ep => appState.completed[ep.id]).length;
+      document.getElementById('completedCount').textContent = String(done);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById('viewRead').classList.toggle('hidden', tab !== 'read');
+      document.getElementById('viewPractice').classList.toggle('hidden', tab !== 'practice');
+      document.getElementById('viewSchedule').classList.toggle('hidden', tab !== 'schedule');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('pill-active');
+          btn.classList.remove('text-inkMuted', 'hover:bg-sage/25');
+        } else {
+          btn.classList.remove('pill-active');
+          btn.classList.add('text-inkMuted', 'hover:bg-sage/25');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showPushPreview() {
+      const ep = getEpisode();
+      document.getElementById('toastTime').textContent = appState.pushTime || '07:30';
+      document.getElementById('toastTitle').textContent = `${ep.shortDay} ${ep.shortTheme}：${ep.title}`;
+      document.getElementById('toastSubtitle').textContent = ep.pushPreview;
+      const toast = document.getElementById('pushToast');
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('is-visible');
+      }, 5200);
+    }
+
+    function renderAll() {
+      updateCompletionHeader();
+      renderEpisodeSwitcher();
+      renderReadingView();
+      renderPracticeView();
+      renderScheduleView();
+    }
+
+    // Wire up global controls
+    document.getElementById('playPauseBtn').addEventListener('click', () => {
+      if (isPlaying) {
+        stopSpeech();
+        document.getElementById('audioStatusMsg').textContent = '已暫停播放';
+      } else {
+        const ep = getEpisode();
+        const total = getAudioDuration(ep);
+        const resumeAt = elapsedSec >= total - 0.5 ? 0 : null;
+        playEpisodeAudio(resumeAt);
+      }
+    });
+
+    document.getElementById('restartAudioBtn').addEventListener('click', () => {
+      elapsedSec = 0;
+      currentSentenceIdx = 0;
+      playEpisodeAudio(0);
+    });
+
+    document.getElementById('progressSlider').addEventListener('input', (e) => {
+      const ep = getEpisode();
+      loadEpisodeAudio(ep);
+      const sentences = getFlatSentences(ep);
+      const total = getAudioDuration(ep);
+      const pct = parseFloat(e.target.value) / 100;
+      const targetSec = pct * total;
+      elapsedSec = targetSec;
+      const targetIdx = Math.min(sentences.length - 1, Math.floor(pct * sentences.length));
+      currentSentenceIdx = targetIdx;
+      try { audioEl.currentTime = targetSec; } catch (_) {}
+      updatePlayerUI();
+    });
+
+    document.querySelectorAll('.rate-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playbackRate = parseFloat(btn.dataset.rate);
+        if (audioEl) audioEl.playbackRate = playbackRate;
+        updatePlayerUI();
+        if (isPlaying) {
+          document.getElementById('audioStatusMsg').textContent = `正在播放 AI 單人主播音檔（${playbackRate}x）`;
+        }
+      });
+    });
+
+    document.getElementById('toggleShadowBtn').addEventListener('click', () => {
+      showShadow = !showShadow;
+      renderReadingView();
+    });
+
+    document.getElementById('toggleVocabBtn').addEventListener('click', () => {
+      showVocab = !showVocab;
+      renderReadingView();
+    });
+
+    document.getElementById('goToQuizBtn').addEventListener('click', () => switchTab('practice'));
+
+    document.getElementById('markCompleteBtn').addEventListener('click', () => {
+      appState.completed[activeEpisodeId] = !appState.completed[activeEpisodeId];
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', () => {
+      delete appState.quizAnswers[activeEpisodeId];
+      saveState();
+      renderPracticeView();
+    });
+
+    document.getElementById('pushTimeInput').addEventListener('change', (e) => {
+      appState.pushTime = e.target.value || '07:30';
+      saveState();
+      renderScheduleView();
+    });
+
+    document.getElementById('previewPushBtn').addEventListener('click', showPushPreview);
+
+    function renderRetentionUI() {
+      const isOn = appState.autoCleanup !== false;
+      const toggle = document.getElementById('autoCleanupToggle');
+      const statusText = document.getElementById('retentionStatusText');
+      if (toggle) {
+        toggle.classList.toggle('on', isOn);
+        toggle.setAttribute('aria-checked', String(isOn));
+      }
+      if (statusText) {
+        statusText.textContent = isOn
+          ? '已啟用：每週一三五推播後自動刪除舊內容，僅保留當期 3 篇'
+          : '已暫停：暫時保留舊期內容與學習紀錄';
+      }
+    }
+
+    document.getElementById('autoCleanupToggle').addEventListener('click', () => {
+      appState.autoCleanup = !(appState.autoCleanup !== false);
+      saveState();
+      renderRetentionUI();
+    });
+
+    document.getElementById('clearProgressBtn').addEventListener('click', () => {
+      appState.completed = {};
+      appState.quizAnswers = {};
+      saveState();
+      renderAll();
+      const msg = document.getElementById('cleanupToastMsg');
+      msg.textContent = '已清除舊期閱讀完成標記與測驗紀錄，模擬新一輪推播更新後的清爽狀態。';
+      msg.classList.remove('hidden');
+      setTimeout(() => msg.classList.add('hidden'), 4200);
+    });
+    document.getElementById('dismissToastBtn').addEventListener('click', () => {
+      document.getElementById('pushToast').classList.remove('is-visible');
+    });
+
+    document.getElementById('closeVocabModalBtn').addEventListener('click', () => {
+      if (vocabAudioEl) { try { vocabAudioEl.pause(); } catch (_) {} }
+      document.getElementById('vocabModal').classList.add('hidden');
+    });
+    document.getElementById('vocabModal').addEventListener('click', (e) => {
+      if (e.target.id === 'vocabModal') {
+        document.getElementById('vocabModal').classList.add('hidden');
+      }
+    });
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Init (loads latest cycle from data.json for easy weekly rolling updates)
+    async function initApp() {
+      buildWaveform();
+      populateVoices();
+      if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+      try {
+        const res = await fetch('./data.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) throw new Error('Empty data.json');
+        EPISODES = data;
+        activeEpisodeId = EPISODES[0].id;
+        switchTab('read');
+        renderAll();
+      } catch (err) {
+        document.getElementById('readingBody').innerHTML =
+          '<p class="text-sm text-inkMuted">無法讀取 <code>data.json</code>。請將整個資料夾部署至 Netlify／GitHub Pages，或以本機靜態伺服器（如 Live Server）開啟預覽。</p>';
+      }
+    }
+    initApp();
+  </script>
+</body>
+</html>
