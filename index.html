@@ -248,6 +248,10 @@
       cursor: pointer;
     }
   </style>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#619DC6" />
+  <link rel="apple-touch-icon" href="./assets/images/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
 </head>
 <body>
 
@@ -1263,6 +1267,13 @@
       }
     }
     initApp();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
