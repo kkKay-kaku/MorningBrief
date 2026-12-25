@@ -1,0 +1,25 @@
+{
+  "name": "Morning Brief — B2–C1 英語晨間精讀",
+  "short_name": "Morning Brief",
+  "description": "每週一、三、五 3 分鐘科技、教育與國際情勢英語短篇閱讀與 AI 單人主播音檔。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F4F0E2",
+  "theme_color": "#619DC6",
+  "icons": [
+    {
+      "src": "assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
