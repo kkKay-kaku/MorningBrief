@@ -1,39 +1,49 @@
-# Morning Brief — B2–C1 英語晨間精讀網站
+# Morning Brief — B2–C1 英語晨間精讀 PWA
 
-這是一份已完成拆檔的靜態網站專案，套用 `#F4F0E2`（40%）、`#F4BAA3`（25%）、`#A6C8E2`（20%）、`#619DC6`（15%）四色配色，並內建 3 篇示範內容、3 幅插畫與 12 段 AI 英式語音 MP3（3 篇主音檔＋9 個單字例句音檔）。
+專為 B2–C1 英語學習者設計的晨間微學習網站（支援安裝為手機／平板 **PWA 全螢幕 App**），套用 `#F4F0E2`（40%）、`#F4BAA3`（25%）、`#A6C8E2`（20%）、`#619DC6`（15%）四色配色，並搭配每週一、三、五自動更新的 **GitHub Actions + Gemini API + 免費 AI 語音（edge-tts）** 流程。
 
 ## 目錄結構
 
 ```text
-morning-brief/
-├── index.html          # 網站主程式（手機／平板自適應）
-├── data.json           # 當期 3 篇內容、跟讀標記、單字與測驗資料
-├── netlify.toml        # Netlify 部署與快取設定
-├── README.md           # 部署與更新說明
-└── assets/
-    ├── images/         # 當期封面插畫（3 張）
-    └── audio/          # 當期 AI 主播與單字 MP3 音檔（12 個）
+MorningBrief/
+├── .github/workflows/
+│   └── update_brief.yml   # 每週一、三、五早上 06:30（台灣時間）自動更新排程
+├── scripts/
+│   ├── update_brief.py    # 抓取新聞、呼叫 Gemini 產生教材與生成 MP3
+│   └── requirements.txt   # Python 套件清單
+├── assets/
+│   ├── images/            # 固定 3 張主題封面插畫 + icon-192.png / icon-512.png
+│   └── audio/             # 當期 AI 主播與單字 MP3 音檔（自動覆蓋舊檔）
+├── index.html             # 網站主程式（手機／平板自適應）
+├── data.json              # 當期 3 篇閱讀、跟讀標記、單字與測驗資料
+├── manifest.json          # PWA 應用程式設定檔（名稱、配色、圖示、全螢幕模式）
+├── sw.js                  # PWA Service Worker（網路優先，確保每週更新即時呈現）
+└── README.md              # 專案說明文件
 ```
 
-## 快速部署方式
+## 部署至 GitHub Pages
 
-### 方式一：Netlify Drop 直接拖曳上線（最快）
-1. 將這個 ZIP 解壓縮，取得 `morning-brief/` 資料夾。
-2. 前往 [Netlify Drop](https://app.netlify.com/drop) 並登入帳號。
-3. 直接將整個 `morning-brief/` 資料夾拖進網頁，約 30 秒即可取得正式網址。
+> **重要提醒**：GitHub 免費帳號的 GitHub Pages 需將 Repo 設為 **Public（公開）**。你的 `GEMINI_API_KEY` 存放在 GitHub Secrets 中，設為 Public 也不會外洩金鑰。
 
-### 方式二：GitHub + Netlify 自動部署
-1. 在 GitHub 建立一個新的 Repository（例如 `morning-brief`）。
-2. 將 `morning-brief/` 資料夾內的**所有檔案**上傳到該 Repository 根目錄並 Commit。
-3. 登入 Netlify → 點選 **Add new site → Import an existing project** → 連結 GitHub 並選擇該 Repo。
-4. Publish directory 保持 `.`（`netlify.toml` 已設定好），按下 **Deploy site** 即可上線。
+1. **將 Repo 設為公開（若目前為 Private）**
+   - 進入 Repo → **Settings** → **General** → 滑到最下方 **Danger Zone** → **Change repository visibility** → 選擇 **Change to public**。
+2. **啟用 GitHub Pages**
+   - 在 Repo 的 **Settings** → 左側選單 **Pages**。
+   - **Source** 維持 **Deploy from a branch**。
+   - **Branch** 選擇 **`main`**、資料夾選擇 **`/ (root)`** → 點 **`Save`**。
+3. **取得正式網址**
+   - 等待約 1–2 分鐘重新整理 **Pages** 頁面，上方即會顯示你的網站網址：
+     `https://<你的帳號>.github.io/MorningBrief/`
 
-## 每週一、三、五更新與刪除舊內容
+## 每週一、三、五自動更新與刪除舊內容
 
-1. 更新 `data.json` 內對應集數（`mon-tech`、`wed-edu`、`fri-global`）的標題、內文、跟讀標記、3 個精選單字與 3 題選擇題。
-2. 將新的封面圖與 MP3 音檔**直接覆蓋** `assets/images/` 與 `assets/audio/` 中的同名檔案（並刪除前一輪不再使用的舊檔案）。
-3. 若使用 GitHub + Netlify，只要 push 更新後的檔案，Netlify 就會自動重新部署，讓網站只保留最新當期內容。
-4. 在「推播排程」分頁點選「模擬更新：清除舊進度與作答」，可重設裝置端 `localStorage` 的舊學習紀錄。
-
-## 注意事項
-- `index.html` 會透過 `fetch('./data.json')` 載入當期資料，因此建議直接部署至 Netlify／GitHub Pages，或在本機使用 VS Code Live Server、`python3 -m http.server` 等靜態伺服器預覽（直接雙擊 `file://` 開啟可能會被瀏覽器阻擋讀取 `data.json`）。
+1. 前往 **Settings → Secrets and variables → Actions → New repository secret**：
+   - **Name**：`XXX_API_KEY`
+   - **Secret**：貼上 Google AI Studio 申請的金鑰
+2. **Actions** 排程會於台灣時間每週一（科技）、週三（教育）、週五（國際情勢）早上 **06:30** 自動執行：
+   - 抓取最新新聞（BBC、CNN、Times Higher Education、The Economist RSS）
+   - 呼叫 Gemini API（預設 `gemini-3.5-flash-lite`）生成短篇閱讀、跟讀標記、3 個精選單字與 3 題測驗，寫入 `data.json`
+   - 使用免費 `edge-tts` 生成新的英式男女聲 MP3，**直接覆蓋** `assets/audio/` 內的舊檔並刪除多餘的過期音檔
+   - 自動 Commit 並觸發 **GitHub Pages** 重新部署上線
+3. 隨時可在 **Actions** 分頁點選 **Run workflow** 手動試跑。
+4. 3 張主題封面插畫固定不變，不需手動更換。
