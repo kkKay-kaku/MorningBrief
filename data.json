@@ -224,99 +224,99 @@
     "narratorLabel": "AI 英式主播 · Ryan (男聲)",
     "audioSrc": "assets/audio/fri-global.mp3",
     "sourceName": "BBC World",
-    "sourceDateNote": "改寫自 2026 年 12 月 24 日 BBC World 報導（烏俄兩國實施兩天聖誕停火）",
-    "sourceUrl": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
+    "sourceDateNote": "改寫自 2026 年 12 月 25 日 BBC World 報導（澤倫斯基與普丁表示停火大致維持，烏克蘭與盟友呼籲延長）",
+    "sourceUrl": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
     "cover": "assets/images/fri-global.jpg",
-    "title": "Ukraine And Russia Begin Two-Day Christmas Ceasefire",
-    "pushPreview": "烏俄迎來戰後首次全國停火，暫時緩解戰火。立即學習 B2 關鍵字！",
+    "title": "Ukraine and Allies Push to Extend Truce as Leaders Report Calm",
+    "pushPreview": "烏俄停火大致維持，雙方領導人證實局勢平穩，盟友呼籲延長停火期限。",
     "paragraphs": [
       [
         {
-          "text": "A two-day Christmas ceasefire between Ukraine and Russia has officially come into force.",
-          "shadow": "A two-day Christmas **CEASEFIRE** / between Ukraine and Russia / has officially come into force //"
+          "text": "Ukrainian and Russian leaders confirm that their ongoing truce is largely holding across most regions.",
+          "shadow": "Ukrainian and Russian leaders **CONFIRM** / that their ongoing **TRUCE** / is largely holding across most regions //"
         },
         {
-          "text": "This temporary truce follows a period of intense and heavy bombardment in the region.",
-          "shadow": "This temporary **TRUCE** / follows a period of intense bombardment / in the region //"
+          "text": "Ukrainian authorities and international allies are now actively calling for an extension of the agreement.",
+          "shadow": "Ukrainian authorities and international **ALLIES** / are now actively calling for an **EXTENSION** / of the agreement //"
         }
       ],
       [
         {
-          "text": "Ukrainians are desperately hoping this agreement will bring some much-needed relief.",
-          "shadow": "Ukrainians are desperately **HOPING** / this agreement will bring relief / at the end of the year //"
+          "text": "The Ukrainian president stated that the situation remains calm in the majority of active sectors.",
+          "shadow": "The Ukrainian president stated / that the situation remains **CALM** / in the majority of active **SECTORS** //"
         },
         {
-          "text": "It marks the very first nationwide halt to fighting since the spring.",
-          "shadow": "It marks the very first **NATIONWIDE** / halt to fighting / since the spring //"
+          "text": "Meanwhile, his Russian counterpart dismissed minor violations as having no significant consequence.",
+          "shadow": "Meanwhile, his Russian counterpart dismissed **MINOR** violations / as having no significant **CONSEQUENCE** //"
         }
       ],
       [
         {
-          "text": "Both sides face heavy scrutiny as citizens navigate another difficult winter of war.",
-          "shadow": "Both sides face heavy scrutiny / as citizens navigate another difficult **WINTER** / of war //"
+          "text": "Despite these occasional breaches, both sides acknowledge that the cease-fire is mostly functioning as planned.",
+          "shadow": "Despite these occasional **BREACHES**, / both sides acknowledge that the **CEASE-FIRE** / is mostly functioning as planned //"
         },
         {
-          "text": "People across the country are trying to find moments of peace during the holidays.",
-          "shadow": "People across the country / are trying to find moments of peace / during the **HOLIDAYS** //"
+          "text": "Diplomatic efforts will continue as supporters urge both nations to maintain peace moving forward.",
+          "shadow": "Diplomatic efforts will **CONTINUE** / as supporters urge both nations to maintain **PEACE** / moving forward //"
         }
       ]
     ],
     "vocab": [
       {
-        "term": "ceasefire",
+        "term": "truce",
         "audioSrc": "assets/audio/fri-global-vocab-1.mp3",
         "pos": "noun",
-        "ipa": "/ˈsiːsˌfaɪər/",
-        "def": "An agreement to stop fighting, a truce.",
-        "example": "The two countries declared a temporary ceasefire during the holidays."
+        "ipa": "/truːs/",
+        "def": "An agreement between enemies to stop fighting for a certain time.",
+        "example": "Both countries agreed to a temporary truce during the holidays."
       },
       {
-        "term": "bombardment",
+        "term": "extension",
         "audioSrc": "assets/audio/fri-global-vocab-2.mp3",
         "pos": "noun",
-        "ipa": "/bɑːmˈbɑːrdmənt/",
-        "def": "A continuous attack with bombs, shells, or other missiles.",
-        "example": "The city suffered heavy bombardment before the truce took effect."
+        "ipa": "/ɪkˈstenʃən/",
+        "def": "An act of making something longer or lasting for a greater time.",
+        "example": "The government announced an extension of the deadline."
       },
       {
-        "term": "nationwide",
+        "term": "consequence",
         "audioSrc": "assets/audio/fri-global-vocab-3.mp3",
-        "pos": "adjective",
-        "ipa": "/ˌneɪʃənˈwaɪd/",
-        "def": "Existing or happening in all parts of a country.",
-        "example": "This is the first nationwide truce since the spring."
+        "pos": "noun",
+        "ipa": "/ˈkɒnsɪkwəns/",
+        "def": "A result or effect of an action or condition.",
+        "example": "The minor violations had no significant consequence on the peace."
       }
     ],
     "quiz": [
       {
-        "q": "How long is the Christmas ceasefire between Ukraine and Russia?",
+        "q": "What did both Zelensky and Putin say about the current truce?",
         "options": [
-          "Two days",
-          "One week",
-          "Two weeks"
-        ],
-        "answer": 0,
-        "rationale": "The text states that a two-day Christmas ceasefire is in force."
-      },
-      {
-        "q": "What kind of truce is this for Ukraine?",
-        "options": [
-          "The first regional truce of the winter",
-          "The first nationwide truce since the spring",
-          "The final peace treaty of the war"
+          "It has completely failed due to major battles.",
+          "It is largely holding despite minor violations.",
+          "It should be ended immediately."
         ],
         "answer": 1,
-        "rationale": "The passage notes it is the very first nationwide halt to fighting since the spring."
+        "rationale": "Both leaders stated that the truce is largely holding and minor violations have no significant consequence."
       },
       {
-        "q": "How are Ukrainians feeling about the agreement?",
+        "q": "What are Ukraine and its allies calling for?",
         "options": [
-          "Hoping it will bring some relief",
-          "Completely unconcerned about it",
-          "Angry that it started in winter"
+          "An extension of the truce",
+          "Economic sanctions",
+          "Military intervention"
         ],
         "answer": 0,
-        "rationale": "Ukrainians are hoping the truce will bring some much-needed relief at the end of the year."
+        "rationale": "The article mentions that Ukraine and its allies call for an extension of the agreement."
+      },
+      {
+        "q": "How did the Russian counterpart describe minor violations of the truce?",
+        "options": [
+          "As major threats to national security",
+          "As acts of war",
+          "As having no significant consequence"
+        ],
+        "answer": 2,
+        "rationale": "The text notes that the Russian leader dismissed minor violations as being of no significant consequence."
       }
     ]
   }
