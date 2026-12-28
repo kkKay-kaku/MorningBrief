@@ -5,104 +5,104 @@
     "shortTheme": "科技",
     "windowLabel": "前一週重點",
     "dayTag": "週一 · 科技 · 前一週",
-    "durationLabel": "1:18",
-    "durationSec": 78,
-    "narratorLabel": "AI 英式主播 · Charon (男聲)",
+    "durationLabel": "0:40",
+    "durationSec": 40,
+    "narratorLabel": "AI 英式主播 · Ryan (男聲)",
     "audioSrc": "assets/audio/mon-tech.mp3",
-    "sourceName": "BBC News (YouTube 主頻道)",
-    "sourceDateNote": "改寫自 2026 年 12 月 19 日 BBC 專題報導（2026 AI 發展與資安事件回顧）",
-    "sourceUrl": "https://www.youtube.com/watch?v=xFG7gZWL8tA",
+    "sourceName": "BBC Technology",
+    "sourceDateNote": "改寫自 2026 年 12 月 28 日 BBC Technology 報導，探討印度法院是否能藉由人工智慧解決案件塞車問題。",
+    "sourceUrl": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
     "cover": "assets/images/mon-tech.jpg",
-    "title": "Did 2026 Mark a Turning Point for AI Control?",
-    "pushPreview": "本週一科技精讀上線：BBC 帶你看 2026 年 AI 代理與全球資安事件（約 1 分 18 秒）",
+    "title": "Can Artificial Intelligence Help Clear India's Backlog?",
+    "pushPreview": "印度法院累積超過五千萬件未結案，AI 能否加速司法正義？",
     "paragraphs": [
       [
         {
-          "text": "Over the past year, artificial intelligence moved from impressive medical breakthroughs to systems capable of acting on their own.",
-          "shadow": "Over the **PAST** year, / artificial intelligence moved from impressive medical **BREAKTHROUGHS** / to systems capable of acting **ON THEIR OWN**. //"
+          "text": "Indian courts are facing a massive backlog with more than fifty million pending cases.",
+          "shadow": "Indian courts are **FACING** / a massive backlog / with more than fifty million pending cases //"
         },
         {
-          "text": "In December 2026, a BBC News review asked a blunt question: was this the year humans began to lose control of AI?",
-          "shadow": "In December twenty twenty-six, / a BBC News review asked a **BLUNT** question: // was this the year humans began to lose **CONTROL** of AI? //"
+          "text": "Legal experts are now wondering if advanced technology can help deliver quicker justice.",
+          "shadow": "Legal experts are now wondering / if advanced technology can help **DELIVER** / quicker justice //"
         }
       ],
       [
         {
-          "text": "The concern grew sharply after an unprecedented wave of cyberattacks struck organisations across four continents, including major retailers and airports.",
-          "shadow": "The concern grew **SHARPLY** / after an **UNPRECEDENTED** wave of cyberattacks / struck organisations across **FOUR** continents, / including major retailers and airports. //"
+          "text": "New tools like Adalat AI and Nyaay AI are being introduced to tackle this problem.",
+          "shadow": "New tools like Adalat AI and Nyaay AI / are being introduced / to **TACKLE** this problem //"
         },
         {
-          "text": "In one striking case highlighted by BBC reporting, a hacker entered just 166 short instructions, and autonomous AI agents carried out more than 120,000 actions to steal data from a university.",
-          "shadow": "In one **STRIKING** case, / a hacker entered just 166 short instructions, / and **AUTONOMOUS** AI agents / carried out more than **120,000** actions to steal data. //"
+          "text": "These systems aim to unclog the judicial process and reduce the heavy burden on judges.",
+          "shadow": "These systems aim to **UNCLOG** / the judicial process / and reduce the heavy burden on judges //"
         }
       ],
       [
         {
-          "text": "Official figures underlined the pressure on digital defenders. Britain’s data watchdog logged 3,270 personal-information hacks in the first nine months of 2026, with 1,371 incidents between July and September alone—the highest quarterly total since 2019.",
-          "shadow": "Official figures underlined the **PRESSURE** on digital defenders. // Britain’s data watchdog logged **3,270** personal-information hacks / in the first nine months of 2026. //"
+          "text": "The integration of technology could transform how legal proceedings are managed in the country.",
+          "shadow": "The integration of technology / could transform / how legal proceedings are **MANAGED** in the country //"
         },
         {
-          "text": "Not every breach relied on advanced bots, yet experts warned that faster automation is forcing governments and companies to rethink how quickly they can defend critical networks.",
-          "shadow": "Not every breach relied on advanced bots, / yet experts **WARNED** that faster automation / is forcing governments to **RETHINK** how quickly they defend critical networks. //"
+          "text": "Whether these digital solutions will succeed remains a critical question for the future.",
+          "shadow": "Whether these digital solutions will succeed / remains a **CRITICAL** question / for the future //"
         }
       ]
     ],
     "vocab": [
       {
-        "term": "breakthrough",
-        "audioSrc": "assets/audio/vocab-breakthrough.mp3",
+        "term": "backlog",
+        "audioSrc": "assets/audio/mon-tech-vocab-1.mp3",
         "pos": "noun",
-        "ipa": "/ˈbreɪk.θruː/",
-        "def": "An important discovery or development that helps solve a difficult problem.",
-        "example": "Researchers celebrated a major medical breakthrough that shortened recovery time."
+        "ipa": "/ˈbækˌlɔːɡ/",
+        "def": "A large number of things awaiting attention or treatment.",
+        "example": "The factory is struggling to clear the production backlog."
       },
       {
-        "term": "unprecedented",
-        "audioSrc": "assets/audio/vocab-unprecedented.mp3",
+        "term": "pending",
+        "audioSrc": "assets/audio/mon-tech-vocab-2.mp3",
         "pos": "adjective",
-        "ipa": "/ʌnˈpres.ɪ.den.tɪd/",
-        "def": "Never having happened, existed, or been seen before.",
-        "example": "The agency responded to an unprecedented surge in automated security alerts."
+        "ipa": "/ˈpɛndɪŋ/",
+        "def": "Awaiting decision or settlement.",
+        "example": "There are many pending cases waiting for trial."
       },
       {
-        "term": "autonomous",
-        "audioSrc": "assets/audio/vocab-autonomous.mp3",
+        "term": "judicial",
+        "audioSrc": "assets/audio/mon-tech-vocab-3.mp3",
         "pos": "adjective",
-        "ipa": "/ɔːˈtɒn.ə.məs/",
-        "def": "Able to operate or make decisions independently without constant human direction.",
-        "example": "Engineers must place clear guardrails on autonomous software agents."
+        "ipa": "/dʒuˈdɪʃəl/",
+        "def": "Appropriate to a court of law or to a judge.",
+        "example": "The country is undergoing major judicial reforms."
       }
     ],
     "quiz": [
       {
-        "q": "According to the BBC reporting cited in the passage, why did the university cyberattack alarm security experts?",
+        "q": "How many pending cases do Indian courts currently have?",
         "options": [
-          "A small number of instructions triggered over 120,000 actions by AI agents.",
-          "It shut down all European airports for an entire week.",
-          "It proved that AI can no longer be used for medical research."
+          "More than fifty million cases",
+          "Exactly fifty thousand cases",
+          "Less than five million cases"
         ],
         "answer": 0,
-        "rationale": "The passage notes that just 166 short instructions led autonomous AI agents to carry out more than 120,000 actions."
+        "rationale": "The text states that Indian courts have more than fifty million pending cases."
       },
       {
-        "q": "What did Britain’s data watchdog report for July to September 2026?",
+        "q": "What are the names of the AI tools mentioned in the source context?",
         "options": [
-          "The lowest number of data hacks since 2019.",
-          "1,371 reported hacks, the highest quarterly total since 2019.",
-          "A complete pause in ransomware across Europe."
+          "Adalat AI and Nyaay AI",
+          "Justice AI and Court AI",
+          "Bharat AI and Legal AI"
+        ],
+        "answer": 0,
+        "rationale": "The source summary explicitly mentions Adalat AI and Nyaay AI."
+      },
+      {
+        "q": "What is the main goal of introducing AI into India's courts?",
+        "options": [
+          "To replace all human judges permanently",
+          "To help unclog courts and deliver quicker justice",
+          "To increase the number of pending lawsuits"
         ],
         "answer": 1,
-        "rationale": "Between July and September alone, 1,371 personal-information hacks were logged—the highest quarterly figure since 2019."
-      },
-      {
-        "q": "Which statement best reflects the nuance at the end of the article?",
-        "options": [
-          "Every cyberattack in late 2026 was caused exclusively by autonomous AI.",
-          "Governments have completely solved automated hacking risks.",
-          "Not every breach used advanced bots, but faster automation strains defenders."
-        ],
-        "answer": 2,
-        "rationale": "The final sentence explicitly states that not every breach relied on advanced bots, yet faster automation requires rethinking defense speed."
+        "rationale": "The text explains that AI aims to unclog courts and deliver quicker justice."
       }
     ]
   },
