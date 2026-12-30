@@ -112,104 +112,104 @@
     "shortTheme": "教育",
     "windowLabel": "前一週重點",
     "dayTag": "週三 · 教育 · 前一週",
-    "durationLabel": "1:06",
-    "durationSec": 66,
-    "narratorLabel": "AI 英式主播 · Kore (女聲)",
+    "durationLabel": "0:40",
+    "durationSec": 40,
+    "narratorLabel": "AI 英式主播 · Sonia (女聲)",
     "audioSrc": "assets/audio/wed-edu.mp3",
-    "sourceName": "Times Higher Education",
-    "sourceDateNote": "改寫自 2026 年 12 月 19 日 Times Higher Education 調查報導",
-    "sourceUrl": "https://www.timeshighereducation.com/news/ai-making-staff-and-students-doubt-own-abilities",
+    "sourceName": "BBC Education",
+    "sourceDateNote": "改寫自 2026 年 12 月 30 日 BBC Education 報導，探討特殊教育改革推行不均的問題。",
+    "sourceUrl": "https://www.bbc.co.uk/news/articles/cqn00l7z008zo?at_medium=RSS&at_campaign=rss",
     "cover": "assets/images/wed-edu.jpg",
-    "title": "AI Detection Anxiety Is Testing Students’ Confidence",
-    "pushPreview": "本週三教育精讀上線：大學生為何擔心被 AI 偵測工具誤判？（約 1 分 06 秒）",
+    "title": "Special Educational Needs Reform Rollout Faces Patchy Progress",
+    "pushPreview": "英國特教改革推行進度落差大，缺乏治療師成隱憂。",
     "paragraphs": [
       [
         {
-          "text": "As universities embrace digital tools, a quieter tension is reshaping everyday campus life.",
-          "shadow": "As universities **EMBRACE** digital tools, / a quieter **TENSION** is reshaping everyday campus life. //"
+          "text": "The rollout of special educational needs reform is proving patchy across different regions.",
+          "shadow": "The **ROLLOUT** of special educational needs **REFORM** / is proving patchy across different regions. //"
         },
         {
-          "text": "A late-2026 survey reported by Times Higher Education found that 78 per cent of students worried about being unfairly accused of cheating by AI detection software.",
-          "shadow": "A late-2026 survey found / that **78 PER CENT** of students / worried about being **UNFAIRLY** accused / by AI detection software. //"
+          "text": "A government minister recently acknowledged these ongoing implementation challenges.",
+          "shadow": "A government minister recently **ACKNOWLEDGED** / these ongoing implementation challenges. //"
         }
       ],
       [
         {
-          "text": "That anxiety has worsened over the past year. Twenty-five per cent of respondents said they felt very or extremely stressed about false accusations, up from 16 per cent in the previous survey.",
-          "shadow": "That anxiety has **WORSENED** over the past year. // **25 PER CENT** felt very or extremely stressed / about false accusations, / up from 16 per cent last year. //"
+          "text": "Local councils warn that a chronic shortage of specialists could undermine the entire plan.",
+          "shadow": "Local councils warn that a **CHRONIC** shortage of specialists / could undermine the entire plan. //"
         },
         {
-          "text": "Ambiguous policies appear to exacerbate the problem, with 23 per cent of students noting that rules on AI use differed from course to course or simply did not exist.",
-          "shadow": "**AMBIGUOUS** policies appear to **EXACERBATE** the problem, / with 23 per cent noting that rules on AI use / differed from course to course / or simply did not exist. //"
+          "text": "Specifically, there is a severe lack of speech and language therapists available.",
+          "shadow": "Specifically, there is a severe lack of **SPEECH** and language therapists available. //"
         }
       ],
       [
         {
-          "text": "Notwithstanding the growing doubt around automated checks, most learners remain cautiously optimistic about their future prospects.",
-          "shadow": "**NOTWITHSTANDING** the growing doubt / around automated checks, / most learners remain **CAUTIOUSLY** optimistic / about their future prospects. //"
+          "text": "Educational authorities must address this staffing crisis to achieve meaningful progress.",
+          "shadow": "Educational authorities must address this **STAFFING** crisis / to achieve meaningful progress. //"
         },
         {
-          "text": "Seventy-eight per cent still believed they were building the skills needed for career success, and 52 per cent expected to secure degree-related jobs within six months of graduating.",
-          "shadow": "78 per cent still believed / they were building the **SKILLS** for career success, / and 52 per cent expected degree-related jobs / within **SIX MONTHS** of graduating. //"
+          "text": "Without adequate support, the proposed educational improvements may fail to deliver results.",
+          "shadow": "Without adequate support, / the proposed educational improvements may fail to deliver **RESULTS**. //"
         }
       ]
     ],
     "vocab": [
       {
-        "term": "exacerbate",
-        "audioSrc": "assets/audio/vocab-exacerbate.mp3",
-        "pos": "verb",
-        "ipa": "/ɪɡˈzæs.ə.beɪt/",
-        "def": "To make a problem, bad situation, or negative feeling worse.",
-        "example": "Unclear grading guidelines can exacerbate stress before final exams."
+        "term": "rollout",
+        "audioSrc": "assets/audio/wed-edu-vocab-1.mp3",
+        "pos": "noun",
+        "ipa": "/ˈroʊl.aʊt/",
+        "def": "The official introduction of a new product or policy.",
+        "example": "The rollout of the new software update will begin next week."
       },
       {
-        "term": "ambiguous",
-        "audioSrc": "assets/audio/vocab-ambiguous.mp3",
+        "term": "patchy",
+        "audioSrc": "assets/audio/wed-edu-vocab-2.mp3",
         "pos": "adjective",
-        "ipa": "/æmˈbɪɡ.ju.əs/",
-        "def": "Open to more than one interpretation; not having one clear, definite meaning.",
-        "example": "Students asked the department to replace ambiguous AI rules with practical examples."
+        "ipa": "/ˈpætʃ.i/",
+        "def": "Existing or happening in only some places and not others; uneven.",
+        "example": "Mobile phone coverage in rural areas remains notoriously patchy."
       },
       {
-        "term": "notwithstanding",
-        "audioSrc": "assets/audio/vocab-notwithstanding.mp3",
-        "pos": "preposition",
-        "ipa": "/ˌnɒt.wɪðˈstæn.dɪŋ/",
-        "def": "In spite of; even though something exists or has happened.",
-        "example": "Notwithstanding tighter budgets, the library expanded its evening study hours."
+        "term": "chronic",
+        "audioSrc": "assets/audio/wed-edu-vocab-3.mp3",
+        "pos": "adjective",
+        "ipa": "/ˈkrɑː.nɪk/",
+        "def": "Lasting for a long time or difficult to solve.",
+        "example": "The hospital is suffering from a chronic shortage of nurses."
       }
     ],
     "quiz": [
       {
-        "q": "How did the share of students feeling very or extremely stressed about AI accusations change from the previous year?",
+        "q": "How has the rollout of the special educational needs reform been described?",
         "options": [
-          "It dropped from 25 per cent to 16 per cent.",
-          "It rose from 16 per cent to 25 per cent.",
-          "It remained unchanged at 78 per cent."
+          "Completely successful nationwide",
+          "Uneven and patchy across regions",
+          "Canceled due to lack of funding"
         ],
         "answer": 1,
-        "rationale": "The survey notes 25% felt very or extremely stressed, up from 16% in the previous year."
+        "rationale": "The text states that the rollout of the reform is proving patchy across different regions."
       },
       {
-        "q": "What policy issue did 23 per cent of students report?",
+        "q": "What specific professional shortage do councils warn about?",
         "options": [
-          "AI tools were banned nationwide across all universities.",
-          "Rules on AI use varied between courses or did not exist.",
-          "Every professor required students to use AI on final exams."
-        ],
-        "answer": 1,
-        "rationale": "Twenty-three per cent said AI-use rules differed from course to course or were non-existent."
-      },
-      {
-        "q": "How did students generally view their career readiness despite the stress?",
-        "options": [
-          "Most felt confident they were still building useful career skills.",
-          "Almost none expected to find jobs after graduation.",
-          "They believed universities should stop teaching digital tools."
+          "Speech and language therapists",
+          "Mathematics and science teachers",
+          "Specialized school security guards"
         ],
         "answer": 0,
-        "rationale": "Seventy-eight per cent still felt they were developing skills needed for career success, and 52% expected degree-related jobs within six months."
+        "rationale": "Councils warn of a chronic shortage of speech and language therapists."
+      },
+      {
+        "q": "According to the passage, what could undermine the educational plans?",
+        "options": [
+          "A lack of student interest",
+          "Too many new regulations",
+          "A chronic shortage of specialists"
+        ],
+        "answer": 2,
+        "rationale": "A chronic shortage of specialists could undermine the entire plan."
       }
     ]
   },
