@@ -224,99 +224,99 @@
     "narratorLabel": "AI 英式主播 · Ryan (男聲)",
     "audioSrc": "assets/audio/fri-global.mp3",
     "sourceName": "BBC World",
-    "sourceDateNote": "改寫自 2026 年 12 月 25 日 BBC World 報導（澤倫斯基與普丁表示停火大致維持，烏克蘭與盟友呼籲延長）",
-    "sourceUrl": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
+    "sourceDateNote": "改寫自 2027 年 01 月 01 日 BBC World 報導（關注克什米爾致命雪崩與救援難題）",
+    "sourceUrl": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
     "cover": "assets/images/fri-global.jpg",
-    "title": "Ukraine and Allies Push to Extend Truce as Leaders Report Calm",
-    "pushPreview": "烏俄停火大致維持，雙方領導人證實局勢平穩，盟友呼籲延長停火期限。",
+    "title": "Kashmir Avalanche Leaves At Least Sixty People Dead",
+    "pushPreview": "克什米爾遭雪崩襲擊釀成慘重傷亡，極端氣候讓搜救工作面臨極大挑戰。",
     "paragraphs": [
       [
         {
-          "text": "Ukrainian and Russian leaders confirm that their ongoing truce is largely holding across most regions.",
-          "shadow": "Ukrainian and Russian leaders **CONFIRM** / that their ongoing **TRUCE** / is largely holding across most regions //"
+          "text": "At least sixty people have died after a massive avalanche buried a remote village in Kashmir.",
+          "shadow": "At least **SIXTY** people / have died after a massive **AVALANCHE** / buried a remote village in Kashmir //"
         },
         {
-          "text": "Ukrainian authorities and international allies are now actively calling for an extension of the agreement.",
-          "shadow": "Ukrainian authorities and international **ALLIES** / are now actively calling for an **EXTENSION** / of the agreement //"
+          "text": "The disaster struck unexpectedly, leaving local communities devastated by the sudden wall of snow.",
+          "shadow": "The disaster struck **UNEXPECTEDLY** / leaving local communities devastated / by the sudden wall of snow //"
         }
       ],
       [
         {
-          "text": "The Ukrainian president stated that the situation remains calm in the majority of active sectors.",
-          "shadow": "The Ukrainian president stated / that the situation remains **CALM** / in the majority of active **SECTORS** //"
+          "text": "Rescue operations are currently underway in the affected mountainous region.",
+          "shadow": "Rescue **OPERATIONS** / are currently underway / in the affected mountainous region //"
         },
         {
-          "text": "Meanwhile, his Russian counterpart dismissed minor violations as having no significant consequence.",
-          "shadow": "Meanwhile, his Russian counterpart dismissed **MINOR** violations / as having no significant **CONSEQUENCE** //"
+          "text": "However, officials report that severe weather conditions are severely hampering the search for victims.",
+          "shadow": "However, officials report that **SEVERE** weather conditions / are severely hampering the search for victims //"
         }
       ],
       [
         {
-          "text": "Despite these occasional breaches, both sides acknowledge that the cease-fire is mostly functioning as planned.",
-          "shadow": "Despite these occasional **BREACHES**, / both sides acknowledge that the **CEASE-FIRE** / is mostly functioning as planned //"
+          "text": "A government minister admitted that recovering bodies is proving extremely difficult at this stage.",
+          "shadow": "A government minister **ADMITTED** / that recovering bodies is proving extremely difficult / at this stage //"
         },
         {
-          "text": "Diplomatic efforts will continue as supporters urge both nations to maintain peace moving forward.",
-          "shadow": "Diplomatic efforts will **CONTINUE** / as supporters urge both nations to maintain **PEACE** / moving forward //"
+          "text": "Emergency teams continue to monitor the dangerous site as freezing temperatures persist.",
+          "shadow": "Emergency teams continue to **MONITOR** / the dangerous site / as freezing temperatures persist //"
         }
       ]
     ],
     "vocab": [
       {
-        "term": "truce",
+        "term": "avalanche",
         "audioSrc": "assets/audio/fri-global-vocab-1.mp3",
         "pos": "noun",
-        "ipa": "/truːs/",
-        "def": "An agreement between enemies to stop fighting for a certain time.",
-        "example": "Both countries agreed to a temporary truce during the holidays."
+        "ipa": "/ˈæv.əl.ɑːntʃ/",
+        "def": "A mass of snow, ice, and rocks falling rapidly down a mountainside.",
+        "example": "The massive avalanche buried the entire village in a matter of seconds."
       },
       {
-        "term": "extension",
+        "term": "minister",
         "audioSrc": "assets/audio/fri-global-vocab-2.mp3",
         "pos": "noun",
-        "ipa": "/ɪkˈstenʃən/",
-        "def": "An act of making something longer or lasting for a greater time.",
-        "example": "The government announced an extension of the deadline."
+        "ipa": "/ˈmɪn.ɪ.stər/",
+        "def": "A politician who is in charge of a government department.",
+        "example": "The minister explained why the recovery operation was facing serious delays."
       },
       {
-        "term": "consequence",
+        "term": "conditions",
         "audioSrc": "assets/audio/fri-global-vocab-3.mp3",
         "pos": "noun",
-        "ipa": "/ˈkɒnsɪkwəns/",
-        "def": "A result or effect of an action or condition.",
-        "example": "The minor violations had no significant consequence on the peace."
+        "ipa": "/kənˈdɪʃ.ənz/",
+        "def": "The physical state or situation in which something exists or happens.",
+        "example": "Extreme weather conditions made it nearly impossible for the rescue teams to work."
       }
     ],
     "quiz": [
       {
-        "q": "What did both Zelensky and Putin say about the current truce?",
+        "q": "How many people are reported dead following the avalanche?",
         "options": [
-          "It has completely failed due to major battles.",
-          "It is largely holding despite minor violations.",
-          "It should be ended immediately."
-        ],
-        "answer": 1,
-        "rationale": "Both leaders stated that the truce is largely holding and minor violations have no significant consequence."
-      },
-      {
-        "q": "What are Ukraine and its allies calling for?",
-        "options": [
-          "An extension of the truce",
-          "Economic sanctions",
-          "Military intervention"
+          "At least 60 people",
+          "Around 30 people",
+          "More than 100 people"
         ],
         "answer": 0,
-        "rationale": "The article mentions that Ukraine and its allies call for an extension of the agreement."
+        "rationale": "The text states that at least sixty people have died after the avalanche."
       },
       {
-        "q": "How did the Russian counterpart describe minor violations of the truce?",
+        "q": "Why is the recovery of bodies proving difficult?",
         "options": [
-          "As major threats to national security",
-          "As acts of war",
-          "As having no significant consequence"
+          "Due to a lack of equipment",
+          "Because of extreme weather conditions",
+          "Because villagers refuse to cooperate"
         ],
-        "answer": 2,
-        "rationale": "The text notes that the Russian leader dismissed minor violations as being of no significant consequence."
+        "answer": 1,
+        "rationale": "A minister noted that recovering bodies is difficult due to extreme weather conditions."
+      },
+      {
+        "q": "Where did this tragic disaster take place?",
+        "options": [
+          "In a remote village in Kashmir",
+          "Near a coastal town in England",
+          "Inside a major city in Europe"
+        ],
+        "answer": 0,
+        "rationale": "The passage confirms that the avalanche buried a remote village in Kashmir."
       }
     ]
   }
